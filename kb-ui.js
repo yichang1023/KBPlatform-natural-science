@@ -153,6 +153,7 @@
     var cur = KB.auth.current(); if (!cur) return '';
     var h = '<div class="kbui-menu-h"><b>' + esc(cur.label) + '</b><span>' + esc(KB.display.roleLabel(cur.role)) + (cur.role === 'student' ? ' · 學號 ' + esc(cur.id) : '') + '</span></div>';
     navItems().forEach(function (i) { h += '<a class="kbui-item" href="' + esc(i.href) + '"><i class="fa-solid ' + i.icon + '"></i>' + esc(i.text) + '</a>'; });
+    if (global.KBTheme) h += global.KBTheme.menuHTML();
     h += '<div class="kbui-sep"></div>';
     if (cur.role !== 'guest') h += '<button class="kbui-item" data-a="pw"><i class="fa-solid fa-key"></i>修改密碼</button>';
     h += '<button class="kbui-item danger" data-a="out"><i class="fa-solid fa-right-from-bracket"></i>' + (cur.role === 'guest' ? '回首頁登入' : '登出') + '</button>';
@@ -160,6 +161,7 @@
   }
   function wireMenu(root) {
     var pw = root.querySelector('[data-a=pw]'), out = root.querySelector('[data-a=out]');
+    if (global.KBTheme) global.KBTheme.wire(root);
     if (pw) pw.onclick = function () { changePassword({}); };
     if (out) out.onclick = function () { KB.auth.logout(); global.location.href = 'index.html'; };
   }
@@ -175,7 +177,15 @@
     chip.querySelector('.kbui-name').textContent = cur.label;
     var rl = chip.querySelector('.kbui-role'); rl.textContent = KB.display.roleLabel(cur.role); rl.className += ' ' + cur.role;
     var menu = chip.querySelector('.kbui-menu'); menu.innerHTML = menuHTML(); wireMenu(menu);
-    chip.querySelector('.kbui-chipbtn').onclick = function (e) { e.stopPropagation(); menu.classList.toggle('open'); };
+    chip.querySelector('.kbui-chipbtn').onclick = function (e) {
+      e.stopPropagation(); menu.classList.toggle('open');
+      if (opts.container && menu.classList.contains('open')) {   // 放在有捲動/裁切的橫條裡(例如學生分析頁的導覽列)時, 選單改用「固定位置」, 才不會被裁掉
+        var r = chip.getBoundingClientRect();
+        menu.style.position = 'fixed'; menu.style.left = 'auto'; menu.style.top = (r.bottom + 8) + 'px';
+        menu.style.right = Math.max(8, global.innerWidth - r.right) + 'px';
+        menu.style.maxHeight = Math.max(160, global.innerHeight - r.bottom - 16) + 'px'; menu.style.overflowY = 'auto';
+      }
+    };
     doc.addEventListener('click', function (e) { if (!chip.contains(e.target)) menu.classList.remove('open'); });
     if (opts.container) { chip.className += ' static'; opts.container.appendChild(chip); } else doc.body.appendChild(chip);
     return chip;

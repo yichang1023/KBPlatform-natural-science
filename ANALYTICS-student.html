@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="kb-theme.css">
+    <script src="kb-theme.js"></script>
     <title>我的知識羅盤 | KB 知識建構平台</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#4f46e5">
@@ -1961,7 +1963,7 @@ async function initApiKey() {
                     y: {
                         display: true, min: 0, suggestedMax: Math.max(...data, 4) + 1.4,
                         grid: { color: '#edf0f6' }, border: { display: false },
-                        ticks: { font: { size: 12.5 }, color: '#374151', maxTicksLimit: 7, padding: 8, callback: function(val) { return Number.isInteger(val) ? val : ''; } }
+                        ticks: { font: { size: 12.5 }, color: (window.KBTheme ? KBTheme.ink('#374151', '#bcc3cd') : '#374151'), maxTicksLimit: 7, padding: 8, callback: function(val) { return Number.isInteger(val) ? val : ''; } }
                     }
                 } : {
                     x: { display: false },
@@ -2038,7 +2040,7 @@ async function initApiKey() {
             },
             options: {
                 responsive: true, maintainAspectRatio: false,
-                scales: { r: { ticks: { display: false }, suggestedMin: 0, suggestedMax: 100, pointLabels: { font: { size: 11, family: "'Noto Sans TC', sans-serif", weight: 'bold' }, color: '#475569' }, grid: { color: '#e2e8f0' }, angleLines: { color: '#e2e8f0' } } },
+                scales: { r: { ticks: { display: false }, suggestedMin: 0, suggestedMax: 100, pointLabels: { font: { size: 11, family: "'Noto Sans TC', sans-serif", weight: 'bold' }, color: (window.KBTheme ? KBTheme.ink('#475569', '#bcc3cd') : '#475569') }, grid: { color: (window.KBTheme ? KBTheme.ink('#e2e8f0', '#3e4756') : '#e2e8f0') }, angleLines: { color: (window.KBTheme ? KBTheme.ink('#e2e8f0', '#3e4756') : '#e2e8f0') } } },
                 plugins: { legend: { display: false }, tooltip: { enabled: !window.KBTip } }
             },
             plugins: window.KBTip ? [{ id: 'radarHover', afterDatasetsDraw(c) {   // 滑鼠移到哪一個角,那個點外面多一圈
@@ -2155,7 +2157,7 @@ async function initApiKey() {
         if (!ringMode) {   // 找不到班級同學(例如只有自己):維持原本的排法
             const visNodes = Array.from(interactants).map(id => {
                 const u = Object.values(users).find(usr => usr.id === id), isMe = id === userId;
-                return { id: id, label: u ? u.name : id, shape: 'dot', size: isMe ? 24 : 14, color: isMe ? '#4f46e5' : '#cbd5e1', font: { size: 12, color: '#475569', face: 'Noto Sans TC' } };
+                return { id: id, label: u ? u.name : id, shape: 'dot', size: isMe ? 24 : 14, color: isMe ? '#4f46e5' : '#cbd5e1', font: { size: 12, color: (window.KBTheme ? KBTheme.ink('#475569', '#bcc3cd') : '#475569'), face: 'Noto Sans TC' } };
             });
             if (visNodes.length <= 1) container.innerHTML = '<div class="flex h-full items-center justify-center text-slate-400 text-xs italic">尚無互動紀錄</div>';
             else {

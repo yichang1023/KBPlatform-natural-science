@@ -152,7 +152,8 @@
     var svg = el('svg', { viewBox: '0 120 ' + W + ' ' + (H - 120), class: 'kf-svg', role: 'img', 'aria-label': ctx.name + ' 的念念成櫻' }, host);
     var defs = el('defs', null, svg);
     var gSky = el('linearGradient', { id: uid + 's', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
-    el('stop', { offset: '0', 'stop-color': '#fff5f9' }, gSky); el('stop', { offset: '1', 'stop-color': '#fffdfe' }, gSky);
+    var kInk = function (l, n) { return (global.KBTheme && global.KBTheme.ink) ? global.KBTheme.ink(l, n) : l; };   /* 夜讀風格: 天空換成深色 */
+    el('stop', { offset: '0', 'stop-color': kInk('#fff5f9', '#2a1f27') }, gSky); el('stop', { offset: '1', 'stop-color': kInk('#fffdfe', '#221b21') }, gSky);
     var gBark = el('linearGradient', { id: uid + 'b', x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
     el('stop', { offset: '0', 'stop-color': '#5b3a36' }, gBark); el('stop', { offset: '.45', 'stop-color': '#8a5c55' }, gBark); el('stop', { offset: '1', 'stop-color': '#4a2f2c' }, gBark);
     var gGround = el('radialGradient', { id: uid + 'g', cx: '.5', cy: '.5', r: '.5' }, defs);

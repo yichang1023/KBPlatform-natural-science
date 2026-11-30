@@ -608,7 +608,7 @@
     },
     list: function () { return clone(S.classes); },
     create: function (name, term) { name = String(name || '').trim(); if (!name) return { ok: false, error: '請輸入班級名稱' }; if (S.classes.some(function (c) { return c.name === name; })) return { ok: false, error: '班級名稱已存在' }; var c = { id: uid('c'), name: name, term: term || '', archived: false }; S.classes.push(c); persist(['classes']); audit('class.create', c.id, name); return { ok: true, id: c.id }; },
-    update: function (id, patch) { var c = S.classes.filter(function (x) { return x.id === id; })[0]; if (!c) return { ok: false }; ['name', 'term', 'archived', 'material'].forEach(function (k) { if (patch[k] !== undefined) c[k] = patch[k]; }); persist(['classes']); audit('class.update', id, JSON.stringify(patch)); return { ok: true }; },
+    update: function (id, patch) { var c = S.classes.filter(function (x) { return x.id === id; })[0]; if (!c) return { ok: false }; ['name', 'term', 'archived', 'material', 'level', 'grade', 'dept', 'label', 'subjects'].forEach(function (k) { if (patch[k] !== undefined) c[k] = patch[k]; }); persist(['classes']); audit('class.update', id, JSON.stringify(patch)); return { ok: true }; },
     remove: function (id) {
       if (S.users.some(function (u) { return u.classId === id; })) return { ok: false, error: '班級內仍有使用者,請先移動或刪除' };
       S.classes = S.classes.filter(function (c) { return c.id !== id; }); S.groups = S.groups.filter(function (g) { return g.classId !== id; });

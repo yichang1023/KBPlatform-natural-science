@@ -20,6 +20,9 @@
   function mixWhite(hex, m) { var n = parseInt(String(hex).slice(1), 16), R = n >> 16, G = (n >> 8) & 255, B = n & 255; R = Math.round(R + (255 - R) * m); G = Math.round(G + (255 - G) * m); B = Math.round(B + (255 - B) * m); return '#' + ((1 << 24) + (R << 16) + (G << 8) + B).toString(16).slice(1); }
   function darker(hex, m) { var n = parseInt(String(hex).slice(1), 16), R = n >> 16, G = (n >> 8) & 255, B = n & 255; R = Math.round(R * (1 - m)); G = Math.round(G * (1 - m)); B = Math.round(B * (1 - m)); return '#' + ((1 << 24) + (R << 16) + (G << 8) + B).toString(16).slice(1); }
 
+  /* 介面風格(夜讀)時, 畫布上的底盤、文字要換成深色版(kb-theme.js 的 KBTheme; 沒載入就維持原本的亮色) */
+  function isNight() { try { return !!(global.KBTheme && (global.KBTheme.isDark ? global.KBTheme.isDark() : global.KBTheme.get() === 'night')); } catch (e) { return false; } }
+  function nt(light, night) { return isNight() ? night : light; }
   // 組別的顏色:老師設定的顏色優先;沒設定的,依「這個班的組別順序」從色盤配對,而且不會跟老師已選的顏色重複(和 kb-core 的 groupColorMap 同一套規則)
   function colorMap(groups) {
     var used = {}, map = {}, k = 0;
@@ -134,12 +137,12 @@
   function drawDisc(ctx, P, active, Rout, sectors, radii, nameOf, myGroup, ringNames) {
     ctx.save();
     var rim = arcPts(P, 0, 0, Rout + 14, 0, Math.PI * 2, 0.05);
-    trace(ctx, rim, true); var g0 = P(0, 0), gr = ctx.createRadialGradient(g0.x, g0.y, 0, g0.x, g0.y, (Rout + 14) * (g0.f || 1)); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.8, 'rgba(238,242,248,.9)'); gr.addColorStop(1, 'rgba(238,242,248,0)'); ctx.fillStyle = gr; ctx.fill();   // 外緣淡出,不畫邊線(不要有一圈框住)
-    sectors.forEach(function (sec) { var pts = [P(0, 0)].concat(arcPts(P, 0, 0, Rout, sec.a0, sec.a1, 0.05)); trace(ctx, pts, true); ctx.fillStyle = mixWhite(sec.color, .9); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 3; ctx.stroke(); });
-    radii.forEach(function (r, k) { trace(ctx, arcPts(P, 0, 0, r, 0, Math.PI * 2, 0.05), true); ctx.setLineDash(k === 3 ? [2, 7] : [5, 6]); ctx.strokeStyle = k === 3 ? 'rgba(100,116,139,.55)' : 'rgba(100,116,139,.34)'; ctx.lineWidth = 1.2; ctx.stroke(); });
+    trace(ctx, rim, true); var g0 = P(0, 0), gr = ctx.createRadialGradient(g0.x, g0.y, 0, g0.x, g0.y, (Rout + 14) * (g0.f || 1)); gr.addColorStop(0, nt('#ffffff', '#272f3b')); gr.addColorStop(.8, nt('rgba(238,242,248,.9)', 'rgba(39,47,59,.9)')); gr.addColorStop(1, nt('rgba(238,242,248,0)', 'rgba(39,47,59,0)')); ctx.fillStyle = gr; ctx.fill();   // 外緣淡出,不畫邊線(不要有一圈框住)
+    sectors.forEach(function (sec) { var pts = [P(0, 0)].concat(arcPts(P, 0, 0, Rout, sec.a0, sec.a1, 0.05)); trace(ctx, pts, true); ctx.fillStyle = isNight() ? darker(sec.color, .78) : mixWhite(sec.color, .9); ctx.fill(); ctx.strokeStyle = nt('rgba(255,255,255,.95)', 'rgba(20,24,31,.9)'); ctx.lineWidth = 3; ctx.stroke(); });
+    radii.forEach(function (r, k) { trace(ctx, arcPts(P, 0, 0, r, 0, Math.PI * 2, 0.05), true); ctx.setLineDash(k === 3 ? [2, 7] : [5, 6]); ctx.strokeStyle = nt(k === 3 ? 'rgba(100,116,139,.55)' : 'rgba(100,116,139,.34)', k === 3 ? 'rgba(164,173,186,.55)' : 'rgba(164,173,186,.34)'); ctx.lineWidth = 1.2; ctx.stroke(); });
     ctx.setLineDash([]); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    sectors.forEach(function (sec) { var am = (sec.a0 + sec.a1) / 2, rr = Rout + 30, q = P(Math.cos(am) * rr, Math.sin(am) * rr); ctx.font = '800 ' + (20 * (q.f || 1)).toFixed(1) + 'px "Noto Sans TC",sans-serif'; ctx.fillStyle = darker(sec.color, .15); ctx.fillText(sec.name + (sec.gid === myGroup ? '(' + nameOf + ')' : ''), q.x, q.y); });
-    ctx.textAlign = 'left'; ringNames.forEach(function (nm, k) { var q = P(radii[k] + 4, -5); ctx.font = '700 ' + (15 * (q.f || 1)).toFixed(1) + 'px "Noto Sans TC",sans-serif'; ctx.fillStyle = 'rgba(51,65,85,.92)'; ctx.fillText(nm, q.x, q.y); });
+    sectors.forEach(function (sec) { var am = (sec.a0 + sec.a1) / 2, rr = Rout + 30, q = P(Math.cos(am) * rr, Math.sin(am) * rr); ctx.font = '800 ' + (20 * (q.f || 1)).toFixed(1) + 'px "Noto Sans TC",sans-serif'; ctx.fillStyle = isNight() ? mixWhite(sec.color, .35) : darker(sec.color, .15); ctx.fillText(sec.name + (sec.gid === myGroup ? '(' + nameOf + ')' : ''), q.x, q.y); });
+    ctx.textAlign = 'left'; ringNames.forEach(function (nm, k) { var q = P(radii[k] + 4, -5); ctx.font = '700 ' + (15 * (q.f || 1)).toFixed(1) + 'px "Noto Sans TC",sans-serif'; ctx.fillStyle = nt('rgba(51,65,85,.92)', 'rgba(211,216,223,.92)'); ctx.fillText(nm, q.x, q.y); });
     ctx.restore();
   }
 
@@ -164,13 +167,13 @@
     var cmap = colorMap(groups);
     function build(i) {
       var tt = totalAt(i), L = layout({ me: me, peers: peers, groups: groups, myGroupId: myGroup, total: tt.t, th: th });
-      var nds = [{ id: me, label: o.nameOf(me), shape: 'custom', ctxRenderer: sphereRenderer('#4f46e5', false, o.nameOf(me), '#312e81', true, 20), size: 31, x: 0, y: 0, physics: false, borderWidth: 0, font: { size: 14, color: '#312e81', face: 'Noto Sans TC' }, ego: { me: true } }], zmap = {}; zmap[me] = ME_H;
+      var nds = [{ id: me, label: o.nameOf(me), shape: 'custom', ctxRenderer: sphereRenderer('#4f46e5', false, o.nameOf(me), nt('#312e81', '#c7d2fe'), true, 20), size: 31, x: 0, y: 0, physics: false, borderWidth: 0, font: { size: 14, color: nt('#312e81', '#c7d2fe'), face: 'Noto Sans TC' }, ego: { me: true } }], zmap = {}; zmap[me] = ME_H;
       peers.forEach(function (p) {
         var r = L.ring[p.id], col = L.color[p.id], none = r === 3, pos = L.pos[p.id];
         zmap[p.id] = HEIGHTS[r];
-        nds.push({ id: p.id, label: o.nameOf(p.id), shape: 'custom', ctxRenderer: sphereRenderer(col, none, o.nameOf(p.id), none ? '#7b8798' : '#1e293b', false, 17), size: L.size[p.id], x: pos.x, y: pos.y, physics: false, borderWidth: 0,
+        nds.push({ id: p.id, label: o.nameOf(p.id), shape: 'custom', ctxRenderer: sphereRenderer(col, none, o.nameOf(p.id), none ? nt('#7b8798', '#8b95a4') : nt('#1e293b', '#e6e9ee'), false, 17), size: L.size[p.id], x: pos.x, y: pos.y, physics: false, borderWidth: 0,
           color: { background: none ? mixWhite(col, .7) : col, border: none ? mixWhite(col, .15) : darker(col, .25) },
-          font: { size: 12, color: none ? '#94a3b8' : '#334155', face: 'Noto Sans TC' }, ego: { ring: r, out: tt.out[p.id] || 0, inn: tt.inn[p.id] || 0, total: tt.t[p.id] || 0, gid: p.groupId } });
+          font: { size: 12, color: none ? nt('#94a3b8', '#8b95a4') : nt('#334155', '#d3d8df'), face: 'Noto Sans TC' }, ego: { ring: r, out: tt.out[p.id] || 0, inn: tt.inn[p.id] || 0, total: tt.t[p.id] || 0, gid: p.groupId } });
       });
       var eds = o.edgeFrame(i).map(function (ed) { return o.isAlter(ed) ? Object.assign({}, ed, { width: 1, arrows: '' }) : ed; });
       return { nodes: nds, edges: eds };
@@ -191,7 +194,7 @@
     // 圖例:組別的顏色 + 怎麼看(相對位置)
     var box = o.legendBox;
     if (box) {
-      box.innerHTML = '<span class="font-bold text-slate-500">組別顏色:</span>' + finalLayout.sectors.map(function (sec) { return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border" data-kbtip="egog:' + sec.gid + '" tabindex="0" style="border-color:' + sec.color + ';background:' + mixWhite(sec.color, .88) + '"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:' + sec.color + '"></i><b>' + sec.name + (sec.gid === myGroup ? '(' + (o.myLabel || '我的組') + ')' : '') + '</b></span>'; }).join('') +
+      box.innerHTML = '<span class="font-bold text-slate-500">組別顏色:</span>' + finalLayout.sectors.map(function (sec) { return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border" data-kbtip="egog:' + sec.gid + '" tabindex="0" style="border-color:' + sec.color + ';background:' + (isNight() ? darker(sec.color, .78) : mixWhite(sec.color, .88)) + '"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:' + sec.color + '"></i><b>' + sec.name + (sec.gid === myGroup ? '(' + (o.myLabel || '我的組') + ')' : '') + '</b></span>'; }).join('') +
         '<span class="text-slate-600 w-full text-center text-[13px] leading-relaxed">看的是<b>相對位置</b>:越靠近中間的' + (o.meWord || '你') + ',互動越多;最外圍的虛線圈 = 還沒有互動的同學;同一個顏色、同一個扇形 = 同一組。球的立體高度只是讓人看出「誰離' + (o.meWord || '你') + '近」(越近越高),同一圈或同一扇形裡的先後順序沒有意義。</span>';
       box.classList.remove('hidden'); box.classList.add('flex');
     }
@@ -262,7 +265,7 @@
       try {
         var cs = getClusters() || [], P = projector(net); ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         cs.forEach(function (c) {
-          trace(ctx, arcPts(P, c.x, c.y, c.r + 26, 0, Math.PI * 2, 0.08), true); ctx.fillStyle = mixWhite(c.color, .9); ctx.fill(); ctx.strokeStyle = mixWhite(c.color, .45); ctx.lineWidth = 2; ctx.stroke();
+          trace(ctx, arcPts(P, c.x, c.y, c.r + 26, 0, Math.PI * 2, 0.08), true); ctx.fillStyle = isNight() ? darker(c.color, .78) : mixWhite(c.color, .9); ctx.fill(); ctx.strokeStyle = isNight() ? darker(c.color, .45) : mixWhite(c.color, .45); ctx.lineWidth = 2; ctx.stroke();
           var q = P(c.x, c.y - c.r - 38); ctx.font = '700 ' + (15 * (q.f || 1)).toFixed(1) + 'px "Noto Sans TC",sans-serif'; ctx.fillStyle = darker(c.color, .2); ctx.fillText(c.name, q.x, q.y);
         });
         ctx.restore();
@@ -277,7 +280,7 @@
   function drawFloor(ctx, P, active, R, cx, cy) {
     ctx.save();
     var rim = arcPts(P, cx, cy, R, 0, Math.PI * 2, 0.05);
-    trace(ctx, rim, true); var g0 = P(cx, cy), gr = ctx.createRadialGradient(g0.x, g0.y, 0, g0.x, g0.y, R * (g0.f || 1)); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.75, 'rgba(233,238,247,.85)'); gr.addColorStop(1, 'rgba(233,238,247,0)'); ctx.fillStyle = gr; ctx.fill();   // 只有淡淡的底色,外緣淡出,沒有邊線、沒有圈圈
+    trace(ctx, rim, true); var g0 = P(cx, cy), gr = ctx.createRadialGradient(g0.x, g0.y, 0, g0.x, g0.y, R * (g0.f || 1)); gr.addColorStop(0, nt('#ffffff', '#272f3b')); gr.addColorStop(.75, nt('rgba(233,238,247,.85)', 'rgba(39,47,59,.85)')); gr.addColorStop(1, nt('rgba(233,238,247,0)', 'rgba(39,47,59,0)')); ctx.fillStyle = gr; ctx.fill();   // 只有淡淡的底色,外緣淡出,沒有邊線、沒有圈圈
     ctx.restore();
   }
   // 把「全班關係圖」放進同一個 3D 空間:圓心與半徑固定、所有球站在同一個盤面上、每顆球的高度由 heights 決定(不是隨機)

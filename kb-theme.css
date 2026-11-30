@@ -1,0 +1,44 @@
+/* kb-theme.css(切換器外觀, 所有風格共用) — 由 部署與同步/build_theme.js 產生, 請不要直接改這個檔(改 theme_manual.css / theme_pages.css 後重新產生)。 */
+/* ============ 切換器(所有風格共用; 用在使用者選單裡與首頁的小按鈕) ============ */
+.kbth-box { padding: 10px 12px 12px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; margin: 2px 0; }
+.kbth-h { font-size: .72rem; font-weight: 800; color: #64748b; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; letter-spacing: .04em; }
+.kbth-h i { color: #6366f1; }
+.kbth-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.kbth-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 2px 6px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #fff; color: #334155; font: 700 .68rem/1.2 inherit; font-family: inherit; cursor: pointer; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.kbth-btn:hover { border-color: #a5b4fc; }
+.kbth-btn.on { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79,70,229,.18); background: #eef2ff; }
+.kbth-btn:focus-visible { outline: 3px solid #4f46e5; outline-offset: 1px; }
+.kbth-sw { display: flex; width: 38px; height: 16px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(100,116,139,.35); }
+.kbth-sw i { flex: 1; display: block; }
+.kbth-t { white-space: nowrap; }
+/* 首頁用的浮動小按鈕 */
+.kbth-float { position: fixed; right: 14px; bottom: 14px; z-index: 9991; font-family: "Noto Sans TC", system-ui, sans-serif; }
+.kbth-fab { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700; cursor: pointer; background: rgba(15,23,42,.86); color: #fff; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 8px 24px -8px rgba(0,0,0,.5); }
+.kbth-fab:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.kbth-pop { position: absolute; right: 0; bottom: calc(100% + 8px); width: 270px; max-height: 80vh; overflow-y: auto; background: #fff; color: #0f172a; border-radius: 14px; box-shadow: 0 20px 50px -10px rgba(15,23,42,.5); }
+.kbth-pop[hidden] { display: none; }
+.kbth-pop .kbth-box { border: 0; margin: 0; }
+@media (max-width: 640px) { .kbth-fab span { display: none; } .kbth-fab { padding: 10px 12px; } }
+.kbth-btn[data-kbtheme="auto"] { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 8px; padding: 8px 6px; }
+.kbth-sub { font-size: .66rem; font-weight: 700; color: #64748b; margin: 10px 0 5px; letter-spacing: .04em; }
+.kbth-row1 { grid-template-columns: 1fr; margin-top: 6px; }
+.kbth-row1 .kbth-btn { flex-direction: row; justify-content: center; gap: 8px; padding: 8px 6px; }
+/* 使用者選單加了風格與閱讀舒適, 比較高: 可以捲動、不超出畫面 */
+.kbui-chip .kbui-menu, .kbui-menu { width: 256px; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto !important; overscroll-behavior: contain; }
+div:has(> .kbui-menu-h) { width: 256px !important; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto !important; overscroll-behavior: contain; }
+.kbcf-box { border-top: 0; }
+.kbcf-r { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.kbcf-l { font-size: .72rem; font-weight: 700; color: #475569; white-space: nowrap; flex: 0 0 auto; }
+.kbcf-seg { display: flex; gap: 3px; flex: 1 1 auto; justify-content: flex-end; }
+.kbcf-b { flex: 1 1 0; max-width: 62px; min-height: 32px; padding: 4px 2px; border-radius: 8px; border: 1.5px solid #e2e8f0; background: #fff; color: #334155; font-family: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.kbcf-b:hover { border-color: #a5b4fc; }
+.kbcf-b.on { border-color: #4f46e5; background: #eef2ff; color: #3730a3; }
+.kbcf-b:focus-visible { outline: 3px solid #4f46e5; outline-offset: 1px; }
+
+/* ============ 夜讀: 共用元件(kb-ui.js 的視窗、選單、提示) ============ */
+/* 漸層備援: 萬一瀏覽器沒有畫出 Tailwind 的漸層, 深色漸層按鈕至少有一個實心底色, 白色字才看得到 */
+.from-indigo-700[class*="bg-gradient-to-"]{background-color:#4338ca}
+.from-indigo-500[class*="bg-gradient-to-"]{background-color:#6366f1}
+.from-indigo-600[class*="bg-gradient-to-"]{background-color:#4f46e5}
+.from-cyan-600[class*="bg-gradient-to-"]{background-color:#0891b2}
+.from-slate-600[class*="bg-gradient-to-"]{background-color:#475569}

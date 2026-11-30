@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="kb-theme.css">
+    <script src="kb-theme.js"></script>
     <title>老師分析中樞 | KB 知識建構平台</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#4f46e5">
@@ -1975,12 +1977,12 @@ async function geminiFetchRaw(key, init) {
                         const count = matrix[rowType][colType];
                         const rowTotal = types.reduce((acc, t) => acc + matrix[rowType][t], 0);
                         const pct = rowTotal > 0 ? Math.round((count / rowTotal) * 100) : 0;
-                        let bg = '#ffffff';
-                        let text = '#64748b';
+                        const KT = window.KBTheme; let bg = KT ? KT.ink('#ffffff', '#1c222b') : '#ffffff';
+                        let text = KT ? KT.ink('#64748b', '#a4adba') : '#64748b';
                         if(pct > 0) {
                             bg = `rgba(59, 130, 246, ${pct/100 * 0.8 + 0.1})`;
                             if(pct > 50) text = 'white';
-                            else text = '#1e3a8a';
+                            else text = KT ? KT.ink('#1e3a8a', '#dbeafe') : '#1e3a8a';
                         }
                         html += `<td><div class="seq-cell" tabindex="0" data-seqtip="${seqTipAttr(labels[rowType], labels[colType], count, rowTotal, SEQ_SCOPE.all)}" style="cursor:help;background-color:${bg}; color:${text}">${pct}%</div></td>`;
                     });
@@ -2238,7 +2240,7 @@ async function geminiFetchRaw(key, init) {
             // 顏色 = 組別(老師在設定平台選的顏色;沒選就依順序配色);同一組的同學圍成一小圈,互動多的兩組排得近
             const snaUL = (globalRawDB && globalRawDB.userList) || {}, snaGroups = (window.KB && KB.classes && KB.classes.groups) ? KB.classes.groups() : [], snaGM = window.KBEgo ? KBEgo.colorMap(snaGroups) : {};
             const snaG = id => (snaUL[id] && snaUL[id].groupId) || '';
-            const nodesData = stats.students.map(u => ({ id: String(u.id), label: u.name || '?', color: { background: snaGM[snaG(u.id)] || '#94a3b8', border: '#ffffff', highlight: { background: snaGM[snaG(u.id)] || '#94a3b8', border: '#334155' }, hover: { background: snaGM[snaG(u.id)] || '#94a3b8', border: '#334155' } }, shape: 'dot', size: 15, borderWidth: 3, font: { color: '#1e293b' }, grp: snaG(u.id) }));
+            const nodesData = stats.students.map(u => ({ id: String(u.id), label: u.name || '?', color: { background: snaGM[snaG(u.id)] || '#94a3b8', border: (window.KBTheme ? KBTheme.ink('#ffffff', '#14181f') : '#ffffff'), highlight: { background: snaGM[snaG(u.id)] || '#94a3b8', border: (window.KBTheme ? KBTheme.ink('#334155', '#e6e9ee') : '#334155') }, hover: { background: snaGM[snaG(u.id)] || '#94a3b8', border: (window.KBTheme ? KBTheme.ink('#334155', '#e6e9ee') : '#334155') } }, shape: 'dot', size: 15, borderWidth: 3, font: { color: (window.KBTheme ? KBTheme.ink('#1e293b', '#e6e9ee') : '#1e293b') }, grp: snaG(u.id) }));
             const studentIds = stats.students.map(u => String(u.id));
             const idSet = new Set(studentIds);
             const byIdN = {}; stats.nodes.forEach(n => { byIdN[n.id] = n; });
@@ -2625,7 +2627,7 @@ async function geminiFetchRaw(key, init) {
             };
             const lensLast = lensDays.labels.length - 1;
             const nodes = new vis.DataSet(lensBuild(lensLast).nodes), edges = new vis.DataSet(lensBuild(lensLast).edges);
-            lensNetwork = new vis.Network(container, { nodes, edges }, { nodes: { font: { face: 'Noto Sans TC', color: '#000000', size: 14 } }, physics: { stabilization: { enabled: true, iterations: 100, updateInterval: 50, fit: true }, barnesHut: { damping: 0.6 } } });
+            lensNetwork = new vis.Network(container, { nodes, edges }, { nodes: { font: { face: 'Noto Sans TC', color: (window.KBTheme ? KBTheme.ink('#000000', '#e6e9ee') : '#000000'), size: 14 } }, physics: { stabilization: { enabled: true, iterations: 100, updateInterval: 50, fit: true }, barnesHut: { damping: 0.6 } } });
             const stopLensPhysics = () => { if (lensNetwork) lensNetwork.setOptions({ physics: false }); };
             lensNetwork.once('stabilizationIterationsDone', stopLensPhysics); kbLively(lensNetwork);
             try {
@@ -3336,7 +3338,7 @@ async function geminiFetchRaw(key, init) {
             const visNodes = Array.from(vNodes).map(uid => {
                 const u = Object.values(db.userList).find(x => String(x.id) === String(uid));
                 const isMe = String(uid) === uIdStr;
-                return { id: uid, label: u ? (u.name || '?') : '?', color: isMe ? '#3b82f6' : '#94a3b8', size: isMe ? 26 : 16, font: isMe ? { color: '#1e293b', size: 13, strokeWidth: 3, strokeColor: '#ffffff' } : { color: '#334155', size: 11, strokeWidth: 3, strokeColor: '#ffffff' } };
+                return { id: uid, label: u ? (u.name || '?') : '?', color: isMe ? '#3b82f6' : '#94a3b8', size: isMe ? 26 : 16, font: (function () { const K = window.KBTheme, sc = K ? K.ink('#ffffff', '#14181f') : '#ffffff'; return isMe ? { color: K ? K.ink('#1e293b', '#e6e9ee') : '#1e293b', size: 13, strokeWidth: 3, strokeColor: sc } : { color: K ? K.ink('#334155', '#d3d8df') : '#334155', size: 11, strokeWidth: 3, strokeColor: sc }; })() };
             });
 
             let role = "參與者"; let badgeColor = "bg-gray-100 text-gray-500 border-gray-200";

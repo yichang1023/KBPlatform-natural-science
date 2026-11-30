@@ -1,0 +1,368 @@
+/* kb-comfort.css(閱讀舒適) — 由 部署與同步/build_theme.js 產生, 請不要直接改這個檔。 */
+/* 字級: 整頁的 rem 與 Tailwind 文字大小一起放大 */
+html[data-size="lg"]{font-size:115%}
+html[data-size="xl"]{font-size:130%}
+html[data-size="lg"] .text-\[10px\]{font-size:11.5px!important}
+html[data-size="lg"] .text-\[11px\]{font-size:12.6px!important}
+html[data-size="lg"] .text-\[13px\]{font-size:15px!important}
+html[data-size="lg"] .text-\[14px\]{font-size:16.1px!important}
+html[data-size="lg"] .text-\[12px\]{font-size:13.8px!important}
+html[data-size="lg"] .text-\[8px\]{font-size:9.2px!important}
+html[data-size="lg"] .text-\[9px\]{font-size:10.4px!important}
+html[data-size="lg"] :is([style*="font-size:11px"],[style*="font-size: 11px"]){font-size:12.6px!important}
+html[data-size="lg"] :is([style*="font-size:10px"],[style*="font-size: 10px"]){font-size:11.5px!important}
+html[data-size="lg"] :is([style*="font-size:24px"],[style*="font-size: 24px"]){font-size:27.6px!important}
+html[data-size="lg"] :is([style*="font-size:12px"],[style*="font-size: 12px"]){font-size:13.8px!important}
+html[data-size="lg"] :is([style*="font-size:13px"],[style*="font-size: 13px"]){font-size:15px!important}
+html[data-size="lg"] :is([style*="font-size:15px"],[style*="font-size: 15px"]){font-size:17.3px!important}
+html[data-size="lg"] :is([style*="font-size:9px"],[style*="font-size: 9px"]){font-size:10.4px!important}
+html[data-size="lg"] :is([style*="font-size:14px"],[style*="font-size: 14px"]){font-size:16.1px!important}
+html[data-size="lg"] :is([style*="font-size:16px"],[style*="font-size: 16px"]){font-size:18.4px!important}
+html[data-size="lg"] :is([style*="font-size:18px"],[style*="font-size: 18px"]){font-size:20.7px!important}
+html[data-size="lg"] :is([style*="font-size:30px"],[style*="font-size: 30px"]){font-size:34.5px!important}
+html[data-size="lg"] :is([style*="font-size:10.5px"],[style*="font-size: 10.5px"]){font-size:12.1px!important}
+html[data-size="lg"] :is([style*="font-size:12.5px"],[style*="font-size: 12.5px"]){font-size:14.4px!important}
+html[data-size="lg"] :is([style*="font-size:22px"],[style*="font-size: 22px"]){font-size:25.3px!important}
+html[data-size="lg"] :is([style*="font-size:16.5px"],[style*="font-size: 16.5px"]){font-size:19px!important}
+html[data-size="lg"] :is([style*="font-size:20px"],[style*="font-size: 20px"]){font-size:23px!important}
+html[data-size="lg"] :is([style*="font-size:21px"],[style*="font-size: 21px"]){font-size:24.2px!important}
+html[data-size="lg"] :is([style*="font-size:19px"],[style*="font-size: 19px"]){font-size:21.8px!important}
+html[data-size="lg"] :is([style*="font-size:13.5px"],[style*="font-size: 13.5px"]){font-size:15.5px!important}
+html[data-size="lg"] :is([style*="font-size:11.5px"],[style*="font-size: 11.5px"]){font-size:13.2px!important}
+html[data-size="lg"] .close{font-size:27.6px!important}
+html[data-size="lg"] .kb-ai-body{font-size:16.1px!important}
+html[data-size="lg"] .kb-hg{font-size:34.5px!important}
+html[data-size="lg"] .kb-busy-t{font-size:15px!important}
+html[data-size="lg"] .kb-busy-pct{font-size:20.7px!important}
+html[data-size="lg"] .kb-busy-s{font-size:12.1px!important}
+html[data-size="lg"] .kbc-ctl .kb-drag-ctl{font-size:14.4px!important}
+html[data-size="lg"] .kbc-tip{font-size:18.4px!important}
+html[data-size="lg"] .kbc-tip h4{font-size:25.3px!important}
+html[data-size="lg"] .kbc-tip h4 .kbc-tg{font-size:16.1px!important}
+html[data-size="lg"] .kbc-tip .msg{font-size:19px!important}
+html[data-size="lg"] .kbc-tip .kbc-ex{font-size:17.3px!important}
+html[data-size="lg"] .kbc-tip button{font-size:18.4px!important}
+html[data-size="lg"] .kbc-tip .kbc-ex button{font-size:16.1px!important}
+html[data-size="lg"] .kbc-hud{font-size:13.8px!important}
+html[data-size="lg"] .kbc-hud b{font-size:23px!important}
+html[data-size="lg"] .kbc-hint{font-size:13.8px!important}
+html[data-size="lg"] .kbc-cap{font-size:15px!important}
+html[data-size="lg"] .kbc-zcap{font-size:15px!important}
+html[data-size="lg"] .kbc-tools button{font-size:23px!important}
+html[data-size="lg"] .kbc-tools .z{font-size:12.1px!important}
+html[data-size="lg"] .kbc-toast{font-size:15px!important}
+html[data-size="lg"] .kbc-ttl{font-size:24.2px!important}
+html[data-size="lg"] .kbc-sttl{font-size:16.1px!important}
+html[data-size="lg"] .kbc-legend{font-size:14.4px!important}
+html[data-size="lg"] .kbc-legend .kbc-tg{font-size:14.4px!important}
+html[data-size="lg"] .kbc-mode{font-size:15px!important}
+html[data-size="lg"] .kbc-mt{font-size:17.3px!important}
+html[data-size="lg"] .kbc-rl{font-size:13.8px!important}
+html[data-size="lg"] .kbc-sub button{font-size:13.8px!important}
+html[data-size="lg"] .kbc-tg{font-size:13.8px!important}
+html[data-size="lg"] .kbc-fs{font-size:13.8px!important}
+html[data-size="lg"] .kbc-lk{font-size:13.8px!important}
+html[data-size="lg"] .kbc-empty{font-size:16.1px!important}
+html[data-size="lg"] .ec-tip{font-size:18.4px!important}
+html[data-size="lg"] .ec-tip h5{font-size:21.8px!important}
+html[data-size="lg"] .ec-tip .tg{font-size:15.5px!important}
+html[data-size="lg"] .eu-tip{font-size:18.4px!important}
+html[data-size="lg"] .eu-tip h5{font-size:21.8px!important}
+html[data-size="lg"] .eu-tip .tg{font-size:15.5px!important}
+html[data-size="lg"] .kf-name{font-size:13.8px!important}
+html[data-size="lg"] .kf-stage{font-size:11.5px!important}
+html[data-size="lg"] .kf-meta{font-size:11.5px!important}
+html[data-size="lg"] .kf-lt{font-size:17.3px!important}
+html[data-size="lg"] .kf-ls{font-size:13.8px!important}
+html[data-size="lg"] .kf-bt{font-size:17.3px!important}
+html[data-size="lg"] .kf-bt .kf-em{font-size:27.6px!important}
+html[data-size="lg"] .kf-bd{font-size:15px!important}
+html[data-size="lg"] .kf-bm{font-size:13.8px!important}
+html[data-size="lg"] .kf-follow{font-size:15px!important}
+html[data-size="lg"] .kf-ed{font-size:17.3px!important}
+html[data-size="lg"] .kf-et{font-size:12.6px!important}
+html[data-size="lg"] .kf-en{font-size:13.8px!important}
+html[data-size="lg"] .kf-el li{font-size:15.5px!important}
+html[data-size="lg"] .kf-lock{font-size:14.4px!important}
+html[data-size="lg"] .kf-now-tag{font-size:12.6px!important}
+html[data-size="lg"] .kf-ph .kf-pt{font-size:16.1px!important}
+html[data-size="lg"] .kf-px{font-size:18.4px!important}
+html[data-size="lg"] .kf-pb{font-size:15px!important}
+html[data-size="lg"] .kf-ps{font-size:15px!important}
+html[data-size="lg"] .kf-pl li{font-size:15px!important}
+html[data-size="lg"] .kf-pbtn{font-size:14.4px!important}
+html[data-size="lg"] .kf-tip{font-size:12.6px!important}
+html[data-size="lg"] .kf-legend{font-size:11.5px!important}
+html[data-size="lg"] .kbm-btn{font-size:17.3px!important}
+html[data-size="lg"] .kbm-hint{font-size:13.8px!important}
+html[data-size="lg"] .kbm-x{font-size:15px!important}
+html[data-size="lg"] .kbm-st{font-size:12.6px!important}
+html[data-size="lg"] .kbm-st button{font-size:12.6px!important}
+html[data-size="lg"] .kbm-view .kbm-ph{font-size:13.8px!important}
+html[data-size="lg"] .kbm-adjb{font-size:13.8px!important}
+html[data-size="lg"] .kbm-r{font-size:15px!important}
+html[data-size="lg"] .kbm-note{font-size:12.6px!important}
+html[data-size="lg"] .kbm-chip{font-size:15px!important}
+html[data-size="lg"] .kbm-adj select{font-size:15px!important}
+html[data-size="lg"] .kbm-prevt{font-size:15px!important}
+html[data-size="lg"] .kbm-prev{font-size:16.1px!important}
+html[data-size="lg"] .kbm-tbh{font-size:13.8px!important}
+html[data-size="lg"] .kbm-ind span{font-size:12.6px!important}
+html[data-size="lg"] .kbg{font-size:13.8px!important}
+html[data-size="lg"] .kbg-d{font-size:12.6px!important}
+html[data-size="lg"] .kbg-lt{font-size:13.2px!important}
+html[data-size="lg"] .kbg-e{font-size:13.2px!important}
+html[data-size="lg"] .kbg-why{font-size:13.2px!important}
+html[data-size="lg"] .ks-card h4{font-size:18.4px!important}
+html[data-size="lg"] .ks-pill{font-size:16.1px!important}
+html[data-size="lg"] .ks-now{font-size:16.1px!important}
+html[data-size="lg"] .ks-hi b{font-size:15px!important}
+html[data-size="lg"] .ks-hi span{font-size:15.5px!important}
+html[data-size="lg"] .ks-empty{font-size:16.1px!important}
+html[data-size="lg"] .ks-lgd{font-size:16.1px!important}
+html[data-size="lg"] .ks-cap{font-size:15px!important}
+html[data-size="lg"] .ks-chartcard>[data-kbnet]{font-size:15px!important}
+html[data-size="lg"] .ks-chartcard>[data-kbnet] button{font-size:15px!important}
+html[data-size="lg"] .ks-chartcard>[data-kbnet] [data-a=label]{font-size:16.1px!important}
+html[data-size="lg"] .ks-foot{font-size:15px!important}
+html[data-size="lg"] .ks-more>summary{font-size:15px!important}
+html[data-size="lg"] .kbt-tip{font-size:18.4px!important}
+html[data-size="lg"] .kbt-tip h5{font-size:21.8px!important}
+html[data-size="lg"] .kbt-tip .tg{font-size:15.5px!important}
+html[data-size="lg"] .kbt-more>summary{font-size:15px!important}
+html[data-size="lg"] .kbt-btn{font-size:17.3px!important}
+html[data-size="lg"] .kbt-t{font-size:15px!important}
+html[data-size="lg"] .kbt-mini{font-size:15px!important}
+html[data-size="lg"] .kbt-tl{font-size:15px!important}
+html[data-size="lg"] .kbt-tl [data-ti]{font-size:15px!important}
+html[data-size="lg"] .kbt select{font-size:16.1px!important}
+html[data-size="lg"] .kbt label{font-size:16.1px!important}
+html[data-size="lg"] .kbt-cap{font-size:17.3px!important}
+html[data-size="lg"] .kbt-note{font-size:14.4px!important}
+html[data-size="lg"] .kbt-sel-note{font-size:14.4px!important}
+html[data-size="lg"] .kbui-pv-meta{font-size:13.8px!important}
+html[data-size="lg"] .kbui-pv-meta b{font-size:15px!important}
+html[data-size="lg"] .kbui-pv-x{font-size:23px!important}
+html[data-size="lg"] .kbui-pv-b h3{font-size:23px!important}
+html[data-size="lg"] .kbui-pv-t{font-size:17.3px!important}
+html[data-size="lg"] .kbui-pv-sec{font-size:13.8px!important}
+html[data-size="lg"] .kbui-pv-lk{font-size:15px!important}
+html[data-size="lg"] .kbui-pv-tag{font-size:12.6px!important}
+html[data-size="lg"] .kbui-pv-btn{font-size:15px!important}
+html[data-size="lg"] .kbui-pv-note{font-size:13.8px!important}
+html[data-size="lg"] .kbv-btn{font-size:16.1px!important}
+html[data-size="lg"] .kbv-state{font-size:17.3px!important}
+html[data-size="lg"] .kbv-live{font-size:18.4px!important}
+html[data-size="lg"] .kbv-hint{font-size:15.5px!important}
+html[data-size="lg"] .kbv-chip{font-size:17.3px!important}
+html[data-size="lg"] .kbv-alts{font-size:16.1px!important}
+html[data-size="lg"] .kbv-alt{font-size:17.3px!important}
+html[data-size="lg"] .kbv-act{font-size:16.1px!important}
+html[data-size="lg"] .kbv-tags{font-size:13.2px!important}
+html[data-size="lg"] .kbv-diag{font-size:12.6px!important}
+html[data-size="lg"] .kbv-diag pre{font-size:12.1px!important}
+html[data-size="lg"] .kbv-cmds{font-size:13.8px!important}
+html[data-size="lg"] .kbv-pt{font-size:14.4px!important}
+html[data-size="lg"] .kbv-note{font-size:13.2px!important}
+html[data-size="lg"] .branch-label{font-size:12.6px!important}
+html[data-size="lg"] .smart-chip{font-size:13.8px!important}
+html[data-size="lg"] .kb-wall-title{font-size:13.8px!important}
+html[data-size="lg"] h3{font-size:17.3px!important}
+html[data-size="lg"] p{font-size:15px!important}
+html[data-size="lg"] .k{font-size:17.3px!important}
+html[data-size="xl"] .text-\[10px\]{font-size:13px!important}
+html[data-size="xl"] .text-\[11px\]{font-size:14.3px!important}
+html[data-size="xl"] .text-\[13px\]{font-size:16.9px!important}
+html[data-size="xl"] .text-\[14px\]{font-size:18.2px!important}
+html[data-size="xl"] .text-\[12px\]{font-size:15.6px!important}
+html[data-size="xl"] .text-\[8px\]{font-size:10.4px!important}
+html[data-size="xl"] .text-\[9px\]{font-size:11.7px!important}
+html[data-size="xl"] :is([style*="font-size:11px"],[style*="font-size: 11px"]){font-size:14.3px!important}
+html[data-size="xl"] :is([style*="font-size:10px"],[style*="font-size: 10px"]){font-size:13px!important}
+html[data-size="xl"] :is([style*="font-size:24px"],[style*="font-size: 24px"]){font-size:31.2px!important}
+html[data-size="xl"] :is([style*="font-size:12px"],[style*="font-size: 12px"]){font-size:15.6px!important}
+html[data-size="xl"] :is([style*="font-size:13px"],[style*="font-size: 13px"]){font-size:16.9px!important}
+html[data-size="xl"] :is([style*="font-size:15px"],[style*="font-size: 15px"]){font-size:19.5px!important}
+html[data-size="xl"] :is([style*="font-size:9px"],[style*="font-size: 9px"]){font-size:11.7px!important}
+html[data-size="xl"] :is([style*="font-size:14px"],[style*="font-size: 14px"]){font-size:18.2px!important}
+html[data-size="xl"] :is([style*="font-size:16px"],[style*="font-size: 16px"]){font-size:20.8px!important}
+html[data-size="xl"] :is([style*="font-size:18px"],[style*="font-size: 18px"]){font-size:23.4px!important}
+html[data-size="xl"] :is([style*="font-size:30px"],[style*="font-size: 30px"]){font-size:39px!important}
+html[data-size="xl"] :is([style*="font-size:10.5px"],[style*="font-size: 10.5px"]){font-size:13.7px!important}
+html[data-size="xl"] :is([style*="font-size:12.5px"],[style*="font-size: 12.5px"]){font-size:16.3px!important}
+html[data-size="xl"] :is([style*="font-size:22px"],[style*="font-size: 22px"]){font-size:28.6px!important}
+html[data-size="xl"] :is([style*="font-size:16.5px"],[style*="font-size: 16.5px"]){font-size:21.5px!important}
+html[data-size="xl"] :is([style*="font-size:20px"],[style*="font-size: 20px"]){font-size:26px!important}
+html[data-size="xl"] :is([style*="font-size:21px"],[style*="font-size: 21px"]){font-size:27.3px!important}
+html[data-size="xl"] :is([style*="font-size:19px"],[style*="font-size: 19px"]){font-size:24.7px!important}
+html[data-size="xl"] :is([style*="font-size:13.5px"],[style*="font-size: 13.5px"]){font-size:17.6px!important}
+html[data-size="xl"] :is([style*="font-size:11.5px"],[style*="font-size: 11.5px"]){font-size:15px!important}
+html[data-size="xl"] .close{font-size:31.2px!important}
+html[data-size="xl"] .kb-ai-body{font-size:18.2px!important}
+html[data-size="xl"] .kb-hg{font-size:39px!important}
+html[data-size="xl"] .kb-busy-t{font-size:16.9px!important}
+html[data-size="xl"] .kb-busy-pct{font-size:23.4px!important}
+html[data-size="xl"] .kb-busy-s{font-size:13.7px!important}
+html[data-size="xl"] .kbc-ctl .kb-drag-ctl{font-size:16.3px!important}
+html[data-size="xl"] .kbc-tip{font-size:20.8px!important}
+html[data-size="xl"] .kbc-tip h4{font-size:28.6px!important}
+html[data-size="xl"] .kbc-tip h4 .kbc-tg{font-size:18.2px!important}
+html[data-size="xl"] .kbc-tip .msg{font-size:21.5px!important}
+html[data-size="xl"] .kbc-tip .kbc-ex{font-size:19.5px!important}
+html[data-size="xl"] .kbc-tip button{font-size:20.8px!important}
+html[data-size="xl"] .kbc-tip .kbc-ex button{font-size:18.2px!important}
+html[data-size="xl"] .kbc-hud{font-size:15.6px!important}
+html[data-size="xl"] .kbc-hud b{font-size:26px!important}
+html[data-size="xl"] .kbc-hint{font-size:15.6px!important}
+html[data-size="xl"] .kbc-cap{font-size:16.9px!important}
+html[data-size="xl"] .kbc-zcap{font-size:16.9px!important}
+html[data-size="xl"] .kbc-tools button{font-size:26px!important}
+html[data-size="xl"] .kbc-tools .z{font-size:13.7px!important}
+html[data-size="xl"] .kbc-toast{font-size:16.9px!important}
+html[data-size="xl"] .kbc-ttl{font-size:27.3px!important}
+html[data-size="xl"] .kbc-sttl{font-size:18.2px!important}
+html[data-size="xl"] .kbc-legend{font-size:16.3px!important}
+html[data-size="xl"] .kbc-legend .kbc-tg{font-size:16.3px!important}
+html[data-size="xl"] .kbc-mode{font-size:16.9px!important}
+html[data-size="xl"] .kbc-mt{font-size:19.5px!important}
+html[data-size="xl"] .kbc-rl{font-size:15.6px!important}
+html[data-size="xl"] .kbc-sub button{font-size:15.6px!important}
+html[data-size="xl"] .kbc-tg{font-size:15.6px!important}
+html[data-size="xl"] .kbc-fs{font-size:15.6px!important}
+html[data-size="xl"] .kbc-lk{font-size:15.6px!important}
+html[data-size="xl"] .kbc-empty{font-size:18.2px!important}
+html[data-size="xl"] .ec-tip{font-size:20.8px!important}
+html[data-size="xl"] .ec-tip h5{font-size:24.7px!important}
+html[data-size="xl"] .ec-tip .tg{font-size:17.6px!important}
+html[data-size="xl"] .eu-tip{font-size:20.8px!important}
+html[data-size="xl"] .eu-tip h5{font-size:24.7px!important}
+html[data-size="xl"] .eu-tip .tg{font-size:17.6px!important}
+html[data-size="xl"] .kf-name{font-size:15.6px!important}
+html[data-size="xl"] .kf-stage{font-size:13px!important}
+html[data-size="xl"] .kf-meta{font-size:13px!important}
+html[data-size="xl"] .kf-lt{font-size:19.5px!important}
+html[data-size="xl"] .kf-ls{font-size:15.6px!important}
+html[data-size="xl"] .kf-bt{font-size:19.5px!important}
+html[data-size="xl"] .kf-bt .kf-em{font-size:31.2px!important}
+html[data-size="xl"] .kf-bd{font-size:16.9px!important}
+html[data-size="xl"] .kf-bm{font-size:15.6px!important}
+html[data-size="xl"] .kf-follow{font-size:16.9px!important}
+html[data-size="xl"] .kf-ed{font-size:19.5px!important}
+html[data-size="xl"] .kf-et{font-size:14.3px!important}
+html[data-size="xl"] .kf-en{font-size:15.6px!important}
+html[data-size="xl"] .kf-el li{font-size:17.6px!important}
+html[data-size="xl"] .kf-lock{font-size:16.3px!important}
+html[data-size="xl"] .kf-now-tag{font-size:14.3px!important}
+html[data-size="xl"] .kf-ph .kf-pt{font-size:18.2px!important}
+html[data-size="xl"] .kf-px{font-size:20.8px!important}
+html[data-size="xl"] .kf-pb{font-size:16.9px!important}
+html[data-size="xl"] .kf-ps{font-size:16.9px!important}
+html[data-size="xl"] .kf-pl li{font-size:16.9px!important}
+html[data-size="xl"] .kf-pbtn{font-size:16.3px!important}
+html[data-size="xl"] .kf-tip{font-size:14.3px!important}
+html[data-size="xl"] .kf-legend{font-size:13px!important}
+html[data-size="xl"] .kbm-btn{font-size:19.5px!important}
+html[data-size="xl"] .kbm-hint{font-size:15.6px!important}
+html[data-size="xl"] .kbm-x{font-size:16.9px!important}
+html[data-size="xl"] .kbm-st{font-size:14.3px!important}
+html[data-size="xl"] .kbm-st button{font-size:14.3px!important}
+html[data-size="xl"] .kbm-view .kbm-ph{font-size:15.6px!important}
+html[data-size="xl"] .kbm-adjb{font-size:15.6px!important}
+html[data-size="xl"] .kbm-r{font-size:16.9px!important}
+html[data-size="xl"] .kbm-note{font-size:14.3px!important}
+html[data-size="xl"] .kbm-chip{font-size:16.9px!important}
+html[data-size="xl"] .kbm-adj select{font-size:16.9px!important}
+html[data-size="xl"] .kbm-prevt{font-size:16.9px!important}
+html[data-size="xl"] .kbm-prev{font-size:18.2px!important}
+html[data-size="xl"] .kbm-tbh{font-size:15.6px!important}
+html[data-size="xl"] .kbm-ind span{font-size:14.3px!important}
+html[data-size="xl"] .kbg{font-size:15.6px!important}
+html[data-size="xl"] .kbg-d{font-size:14.3px!important}
+html[data-size="xl"] .kbg-lt{font-size:15px!important}
+html[data-size="xl"] .kbg-e{font-size:15px!important}
+html[data-size="xl"] .kbg-why{font-size:15px!important}
+html[data-size="xl"] .ks-card h4{font-size:20.8px!important}
+html[data-size="xl"] .ks-pill{font-size:18.2px!important}
+html[data-size="xl"] .ks-now{font-size:18.2px!important}
+html[data-size="xl"] .ks-hi b{font-size:16.9px!important}
+html[data-size="xl"] .ks-hi span{font-size:17.6px!important}
+html[data-size="xl"] .ks-empty{font-size:18.2px!important}
+html[data-size="xl"] .ks-lgd{font-size:18.2px!important}
+html[data-size="xl"] .ks-cap{font-size:16.9px!important}
+html[data-size="xl"] .ks-chartcard>[data-kbnet]{font-size:16.9px!important}
+html[data-size="xl"] .ks-chartcard>[data-kbnet] button{font-size:16.9px!important}
+html[data-size="xl"] .ks-chartcard>[data-kbnet] [data-a=label]{font-size:18.2px!important}
+html[data-size="xl"] .ks-foot{font-size:16.9px!important}
+html[data-size="xl"] .ks-more>summary{font-size:16.9px!important}
+html[data-size="xl"] .kbt-tip{font-size:20.8px!important}
+html[data-size="xl"] .kbt-tip h5{font-size:24.7px!important}
+html[data-size="xl"] .kbt-tip .tg{font-size:17.6px!important}
+html[data-size="xl"] .kbt-more>summary{font-size:16.9px!important}
+html[data-size="xl"] .kbt-btn{font-size:19.5px!important}
+html[data-size="xl"] .kbt-t{font-size:16.9px!important}
+html[data-size="xl"] .kbt-mini{font-size:16.9px!important}
+html[data-size="xl"] .kbt-tl{font-size:16.9px!important}
+html[data-size="xl"] .kbt-tl [data-ti]{font-size:16.9px!important}
+html[data-size="xl"] .kbt select{font-size:18.2px!important}
+html[data-size="xl"] .kbt label{font-size:18.2px!important}
+html[data-size="xl"] .kbt-cap{font-size:19.5px!important}
+html[data-size="xl"] .kbt-note{font-size:16.3px!important}
+html[data-size="xl"] .kbt-sel-note{font-size:16.3px!important}
+html[data-size="xl"] .kbui-pv-meta{font-size:15.6px!important}
+html[data-size="xl"] .kbui-pv-meta b{font-size:16.9px!important}
+html[data-size="xl"] .kbui-pv-x{font-size:26px!important}
+html[data-size="xl"] .kbui-pv-b h3{font-size:26px!important}
+html[data-size="xl"] .kbui-pv-t{font-size:19.5px!important}
+html[data-size="xl"] .kbui-pv-sec{font-size:15.6px!important}
+html[data-size="xl"] .kbui-pv-lk{font-size:16.9px!important}
+html[data-size="xl"] .kbui-pv-tag{font-size:14.3px!important}
+html[data-size="xl"] .kbui-pv-btn{font-size:16.9px!important}
+html[data-size="xl"] .kbui-pv-note{font-size:15.6px!important}
+html[data-size="xl"] .kbv-btn{font-size:18.2px!important}
+html[data-size="xl"] .kbv-state{font-size:19.5px!important}
+html[data-size="xl"] .kbv-live{font-size:20.8px!important}
+html[data-size="xl"] .kbv-hint{font-size:17.6px!important}
+html[data-size="xl"] .kbv-chip{font-size:19.5px!important}
+html[data-size="xl"] .kbv-alts{font-size:18.2px!important}
+html[data-size="xl"] .kbv-alt{font-size:19.5px!important}
+html[data-size="xl"] .kbv-act{font-size:18.2px!important}
+html[data-size="xl"] .kbv-tags{font-size:15px!important}
+html[data-size="xl"] .kbv-diag{font-size:14.3px!important}
+html[data-size="xl"] .kbv-diag pre{font-size:13.7px!important}
+html[data-size="xl"] .kbv-cmds{font-size:15.6px!important}
+html[data-size="xl"] .kbv-pt{font-size:16.3px!important}
+html[data-size="xl"] .kbv-note{font-size:15px!important}
+html[data-size="xl"] .branch-label{font-size:14.3px!important}
+html[data-size="xl"] .smart-chip{font-size:15.6px!important}
+html[data-size="xl"] .kb-wall-title{font-size:15.6px!important}
+html[data-size="xl"] h3{font-size:19.5px!important}
+html[data-size="xl"] p{font-size:16.9px!important}
+html[data-size="xl"] .k{font-size:19.5px!important}
+/* 字放大後, 上方導覽列的按鈕不要折成兩行 */
+html[data-size] nav :is(button,a,.nav-btn){white-space:nowrap}
+html[data-size] .kbui-chipbtn{white-space:nowrap}
+/* 粗體文字: 把偏細的字(400、500)加粗到 600(實際用 700 的字重) */
+html[data-bold="1"] body{font-weight:600}
+html[data-bold="1"] :is(.font-light,.font-normal,.font-medium){font-weight:600!important}
+html[data-bold="1"] .word-tag{font-weight:600!important}
+html[data-bold="1"] .ai-insight-content p{font-weight:600!important}
+html[data-bold="1"] .kb-busy-s{font-weight:600!important}
+html[data-bold="1"] .kbc-legend .kbc-tg+.kbc-tg:before{font-weight:600!important}
+html[data-bold="1"] .ks-now .sub{font-weight:600!important}
+html[data-bold="1"] .ks-foot{font-weight:600!important}
+html[data-bold="1"] .kbt-tip{font-weight:600!important}
+/* 行距 */
+html[data-line="loose"] body{line-height:1.9}
+html[data-line="loose"] :is(p,li,dd,blockquote,textarea,.leading-tight,.leading-snug,.leading-normal,.leading-relaxed){line-height:1.95!important}
+/* 減少動畫(讀取中的轉圈圈保留, 讓人知道還在處理) */
+html[data-motion="reduce"] *:not(.animate-spin):not(.fa-spin),html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation-duration:.001s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+/* 線型標記: 想法之間的關係線除了顏色,再加上不同的線型(實線、長虛線、點線…), 看不出顏色差別的人也分得出來 */
+html[data-cue="1"] path[data-rel="question"]{stroke-dasharray:12 4 2 4}
+html[data-cue="1"] path[data-rel="improve"]{stroke-dasharray:10 5}
+html[data-cue="1"] path[data-rel="counter"]{stroke-dasharray:2 5;stroke-linecap:round}
+html[data-cue="1"] path[data-rel="riseabove"]{stroke-dasharray:1 4 9 4;stroke-linecap:round}
+/* 暖色護眼: 在畫面上蓋一層偏黃橘的半透明色(不擋滑鼠與觸控) */
+html[data-warm]::after{content:"";position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483646;pointer-events:none;background:rgb(255,160,60);mix-blend-mode:multiply}
+html[data-warm="1"]::after{opacity:.1}
+html[data-warm="2"]::after{opacity:.18}
+html[data-warm="3"]::after{opacity:.27}

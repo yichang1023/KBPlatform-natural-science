@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="kb-theme.css">
+    <script src="kb-theme.js"></script>
     <title>知識建構與智慧分析平台 | KB 知識建構平台</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#4f46e5">
@@ -594,10 +596,12 @@ const response = await geminiFetch(key, {
 
             function animate() {
                 requestAnimationFrame(animate);
-                particles.rotation.x += 0.002;
-                particles.rotation.y += 0.003;
-                particles.rotation.x += mouseY * 0.05;
-                particles.rotation.y += mouseX * 0.05;
+                if (!(window.KBTheme && KBTheme.reduceMotion && KBTheme.reduceMotion())) {   // 「減少動畫」時背景粒子不轉動
+                    particles.rotation.x += 0.002;
+                    particles.rotation.y += 0.003;
+                    particles.rotation.x += mouseY * 0.05;
+                    particles.rotation.y += mouseX * 0.05;
+                }
                 renderer.render(scene, camera);
             }
             animate();
@@ -609,5 +613,6 @@ const response = await geminiFetch(key, {
             });
         }
     </script>
+<script>document.addEventListener('DOMContentLoaded',function(){ if (window.KBTheme) KBTheme.mountFloating(); });</script>
 </body>
 </html>
