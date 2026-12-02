@@ -136,8 +136,9 @@
                 <span id="active-ai-role">AI 已連接</span>
             </div>
             <div class="h-6 w-px bg-slate-200 mx-1 md:mx-2 hidden md:block"></div>
+            <div id="kbth-nav-slot" class="flex items-center"></div>
             <div class="flex items-center gap-2 group relative">
-                <img id="user-avatar" src="" class="w-8 h-8 rounded-full bg-slate-200 object-cover border border-slate-300 shrink-0">
+                <img id="user-avatar"src="" class="w-8 h-8 rounded-full bg-slate-200 object-cover border border-slate-300 shrink-0">
                 <div class="text-right hidden sm:block">
                     <div id="user-name" class="text-sm font-semibold">User</div>
                     <div id="user-role" class="text-xs text-slate-500">Role</div>
@@ -147,6 +148,7 @@
             </div>
         </div>
     </nav>
+    <script>(function(){ var m=function(){ if (window.KBTheme && KBTheme.mountButton) KBTheme.mountButton(document.getElementById('kbth-nav-slot'), { cls: 'kbth-nav-plain' }); }; if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', m); else m(); })();</script>
 
     <!-- Main Container -->
     <main id="app-container" class="flex-1 relative overflow-hidden bg-slate-50 w-full"></main>
@@ -446,7 +448,7 @@
                     // 正在寫留言(視窗開著)時,背後的畫面先不動,送出或關掉視窗後再一次補上
                     const composerOpen = (() => { const m = document.getElementById('modal-node'); return !!m && !m.classList.contains('hidden'); })();
                     if (composerOpen && window.state.currentView === 'canvas') { window.state._pendingRemote = true; return; }
-                    if (window.state.currentView === 'entrance') { const ks = window.KBSub && window.KBSub._state; if (!(ks && (ks.cr || ks.add || ks.menu))) window.ui.renderEntrance(); }   // 老師正在填「新增班級/科目」時不要重畫,免得填到一半被清掉
+                    if (window.state.currentView === 'entrance') { const ks = window.KBSub && window.KBSub._state; if (!(ks && (ks.cr || ks.add || ks.menu || ks.manage))) window.ui.renderEntrance(); }   // 老師正在填「新增班級/科目」時不要重畫,免得填到一半被清掉
                     else if (window.state.currentView === 'canvas') window.ui.refreshCanvas();
                     window.ui.renderUserInfo(); window.ui.renderUserMenu(); window.app.updateTrashBadge();
                 });
@@ -792,12 +794,25 @@
         // 電腦版(有滑鼠): 討論區卡片要「連按兩下」才進入, 避免點太快第二下落在剛進去的畫面上(差點按到刪除); 手機/平板(觸控)維持點一下就進入
         window.app.topicClick = (ev, id) => {
             let fine = false; try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
-            if (!fine) return window.app.enterTopic(id);
+            if (!fine) return window.app.enterTopicSoft(id);
             if (ev && ev.target && ev.target.closest && ev.target.closest('button,a,input,select')) return;   // 卡片裡的小按鈕照常運作
         };
         window.app.topicOpen = (ev, id) => {
             if (ev && ev.target && ev.target.closest && ev.target.closest('button,a,input,select')) return;
-            window.app.enterTopic(id);
+            window.app.enterTopicSoft(id);
+        };
+        // 使用者點進討論區: 先立刻換成「正在進入」的畫面(這一下很輕, 點了馬上有回應), 下一個畫面再畫整張畫布(想法多時要 0.3~0.6 秒, 不要卡在點擊的那一瞬間)
+        window.app.enterTopicSoft = (id) => {
+            if (window.state._entering) return;
+            const box = document.getElementById('app-container');
+            if (!box) return window.app.enterTopic(id);
+            window.state._entering = true;
+            box.setAttribute('aria-busy', 'true');
+            box.innerHTML = '<div role="status" class="h-full flex flex-col items-center justify-center gap-3 text-slate-500"><i class="fa-solid fa-circle-notch fa-spin text-2xl text-indigo-400" aria-hidden="true"></i><div class="text-sm font-bold">正在進入討論區…</div></div>';
+            let done = false;
+            const go = () => { if (done) return; done = true; try { window.app.enterTopic(id); } finally { window.state._entering = false; box.removeAttribute('aria-busy'); } };
+            if (window.requestAnimationFrame) requestAnimationFrame(() => setTimeout(go, 0));
+            setTimeout(go, 150);   // 保險: 分頁在背景時瀏覽器會暫停 requestAnimationFrame, 最晚 0.15 秒後一定進入
         };
         window.app.enterTopic = (id) => {
             window.state._enteredAt = Date.now();   // 剛進入討論區的一小段時間內, 擋掉刪除(連按太快的保護)
@@ -2613,7 +2628,7 @@
             const layer = document.getElementById('connections-layer');
             if(!layer) return;
 
-            layer.innerHTML = `
+            const defsHtml = `
             <defs>
                 ${Object.keys(window.SCAFFOLDS).map(k => {
                     const c = { question: '#3b82f6', extend: '#eab308', improve: '#22c55e', counter: '#ef4444', riseabove: '#a855f7' }[k];
@@ -2665,7 +2680,7 @@
                 return `<path d="M ${startX} ${startY} C ${startX} ${startY + dist * curveFactor}, ${endX} ${endY - dist * curveFactor}, ${endX} ${endY}" ${stroke} />`;
             }).join('');
 
-            layer.innerHTML += paths;
+            layer.innerHTML = defsHtml + paths;   // 先把要量的尺寸都量完、最後只寫入一次(以前寫兩次, 中間又被迫重新排版一次, 想法多時要多花上百毫秒)
         };
 
         window.addEventListener('DOMContentLoaded', () => {

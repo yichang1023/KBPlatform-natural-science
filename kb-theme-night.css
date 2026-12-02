@@ -533,6 +533,8 @@ html[data-theme="night"]:not([data-page="home"]) .text-amber-900{color:#fcd34d!i
 html[data-theme="night"]:not([data-page="home"]) .text-teal-800\/80{color:#5eead4!important}
 html[data-theme="night"]:not([data-page="home"]) .hover\:bg-slate-100:hover{background-color:#242b36!important}
 html[data-theme="night"]:not([data-page="home"]) .hover\:bg-indigo-100:hover{background-color:rgba(99,102,241,0.18)!important}
+html[data-theme="night"]:not([data-page="home"]) .border-red-300{border-color:rgba(239,68,68,0.4)!important}
+html[data-theme="night"]:not([data-page="home"]) .hover\:bg-red-50:hover{background-color:rgba(239,68,68,0.12)!important}
 html[data-theme="night"]:not([data-page="home"]) .hover\:text-red-600:hover{color:#fca5a5!important}
 html[data-theme="night"]:not([data-page="home"]) .hover\:text-slate-900:hover{color:#e6e9ee!important}
 html[data-theme="night"]:not([data-page="home"]) .hover\:bg-emerald-100:hover{background-color:rgba(16,185,129,0.18)!important}
@@ -541,7 +543,6 @@ html[data-theme="night"]:not([data-page="home"]) .border-blue-100{border-color:r
 html[data-theme="night"]:not([data-page="home"]) .text-blue-800{color:#93c5fd!important}
 html[data-theme="night"]:not([data-page="home"]) .bg-red-100{background-color:rgba(239,68,68,0.18)!important}
 html[data-theme="night"]:not([data-page="home"]) .hover\:bg-red-100:hover{background-color:rgba(239,68,68,0.18)!important}
-html[data-theme="night"]:not([data-page="home"]) .hover\:bg-red-50:hover{background-color:rgba(239,68,68,0.12)!important}
 html[data-theme="night"]:not([data-page="home"]) .text-blue-700{color:#93c5fd!important}
 html[data-theme="night"]:not([data-page="home"]) .hover\:bg-green-100:hover{background-color:rgba(34,197,94,0.18)!important}
 html[data-theme="night"]:not([data-page="home"]) .border-amber-300{border-color:rgba(245,158,11,0.4)!important}
@@ -766,11 +767,13 @@ html[data-theme="night"] .kbui-item:hover { background: #2d3542; }
 html[data-theme="night"] .kbui-item i { color: #a5b4fc; }
 html[data-theme="night"] .kbui-item.danger { color: #fca5a5; }
 html[data-theme="night"] .kbui-sep { background: #323a47; }
-html[data-theme="night"] .kbui-chipbtn, html[data-theme="night"] .kbth-fab { background: rgba(36,43,54,.92); border-color: #3e4756; }
+html[data-theme="night"] .kbui-chipbtn, html[data-theme="night"] .kbui-themebtn, html[data-theme="night"] .kbth-fab { background: rgba(36,43,54,.92); border-color: #3e4756; }
 html[data-theme="night"] .kbui-notice.info { background: #232a4a; color: #dbe0ff; border-color: #3a4580; }
 html[data-theme="night"] .kbui-notice.warn { background: #3a2f17; color: #fde68a; border-color: #6b5420; }
 html[data-theme="night"] .kbui-notice.danger { background: #3b1f22; color: #fecaca; border-color: #6b2a2f; }
 html[data-theme="night"] .kbth-box { border-color: #323a47; }
+html[data-theme="night"] button.kbth-nav.kbth-nav-plain { color: #a4adba; }
+html[data-theme="night"] button.kbth-nav.kbth-nav-plain:hover { color: #c7d2fe; background: #2a3350; }
 html[data-theme="night"] .kbth-h { color: #a4adba; }
 html[data-theme="night"] .kbth-sub { color: #a4adba; }
 html[data-theme="night"] .kbth-h i { color: #a5b4fc; }
@@ -870,3 +873,5 @@ html[data-theme="dawn"][data-page="home"] div.bg-gradient-to-br, html[data-theme
 
 /* ASRA 頁: 自己定義了深藍的文字變數(--ink, --sub), 夜色底下要換成亮色 */
 html[data-theme="night"][data-page="asra"] { --ink: #e6e9ee; --sub: #a4adba; }
+html[data-theme="night"] .text-red-600, html[data-theme="indus"] .text-red-600 { color: #f87171; }
+html[data-theme="night"] .hover\:bg-red-50:hover, html[data-theme="indus"] .hover\:bg-red-50:hover { background-color: rgba(248,113,113,.14); }

@@ -31,6 +31,8 @@
     '.kbui-chip.static{position:relative;top:auto;right:auto;flex-shrink:0}',
     '.kbui-chipbtn{display:flex;align-items:center;gap:8px;background:rgba(15,23,42,.86);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 12px 4px 4px;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .12s}',
     '.kbui-chipbtn:hover{transform:translateY(-1px)}',
+    '.kbui-themebtn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;font-size:.95rem;background:rgba(15,23,42,.86);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .12s}',
+    '.kbui-themebtn:hover{transform:translateY(-1px)}',
     '.kbui-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover}',
     '.kbui-name{font-weight:700;font-size:.85rem;letter-spacing:.02em}',
     '.kbui-role{font-size:.66rem;font-weight:800;border-radius:999px;padding:1px 8px;color:#fff}',
@@ -153,7 +155,7 @@
     var cur = KB.auth.current(); if (!cur) return '';
     var h = '<div class="kbui-menu-h"><b>' + esc(cur.label) + '</b><span>' + esc(KB.display.roleLabel(cur.role)) + (cur.role === 'student' ? ' · 學號 ' + esc(cur.id) : '') + '</span></div>';
     navItems().forEach(function (i) { h += '<a class="kbui-item" href="' + esc(i.href) + '"><i class="fa-solid ' + i.icon + '"></i>' + esc(i.text) + '</a>'; });
-    if (global.KBTheme) h += global.KBTheme.menuHTML();
+    if (global.KBTheme) h += '<button class="kbui-item" data-a="theme"><i class="fa-solid fa-palette"></i>介面風格與閱讀舒適</button>';   // 完整面板在頭像旁的「風格」鈕裡(選單不再塞一整份, 開起來比較快)
     h += '<div class="kbui-sep"></div>';
     if (cur.role !== 'guest') h += '<button class="kbui-item" data-a="pw"><i class="fa-solid fa-key"></i>修改密碼</button>';
     h += '<button class="kbui-item danger" data-a="out"><i class="fa-solid fa-right-from-bracket"></i>' + (cur.role === 'guest' ? '回首頁登入' : '登出') + '</button>';
@@ -161,7 +163,12 @@
   }
   function wireMenu(root) {
     var pw = root.querySelector('[data-a=pw]'), out = root.querySelector('[data-a=out]');
-    if (global.KBTheme) global.KBTheme.wire(root);
+    var th = root.querySelector('[data-a=theme]');
+    if (th) th.onclick = function (e) {
+      e.stopPropagation();
+      var m = root.classList && root.classList.contains('kbui-menu') ? root : null; if (m) m.classList.remove('open'); else root.classList.add('hidden');
+      var b = doc.querySelector('.kbth-nav'); if (b) b.click(); else if (global.KBTheme && global.KBTheme.mountFloating) { global.KBTheme.mountFloating(); var f = doc.querySelector('.kbth-fab'); if (f) f.click(); }
+    };
     if (pw) pw.onclick = function () { changePassword({}); };
     if (out) out.onclick = function () { KB.auth.logout(); global.location.href = 'index.html'; };
   }
@@ -177,7 +184,9 @@
     chip.querySelector('.kbui-name').textContent = cur.label;
     var rl = chip.querySelector('.kbui-role'); rl.textContent = KB.display.roleLabel(cur.role); rl.className += ' ' + cur.role;
     var menu = chip.querySelector('.kbui-menu'); menu.innerHTML = menuHTML(); wireMenu(menu);
-    chip.querySelector('.kbui-chipbtn').onclick = function (e) {
+    var chipBtn = chip.querySelector('.kbui-chipbtn');
+    if (global.KBTheme && global.KBTheme.mountButton) global.KBTheme.mountButton(chip, { cls: 'kbui-themebtn', before: chipBtn });   // 頭像旁的「風格」鈕: 每頁都在同一個位置
+    chipBtn.onclick = function (e) {
       e.stopPropagation(); menu.classList.toggle('open');
       if (opts.container && menu.classList.contains('open')) {   // 放在有捲動/裁切的橫條裡(例如學生分析頁的導覽列)時, 選單改用「固定位置」, 才不會被裁掉
         var r = chip.getBoundingClientRect();

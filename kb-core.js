@@ -611,6 +611,7 @@
     update: function (id, patch) { var c = S.classes.filter(function (x) { return x.id === id; })[0]; if (!c) return { ok: false }; ['name', 'term', 'archived', 'material', 'level', 'grade', 'dept', 'label', 'subjects'].forEach(function (k) { if (patch[k] !== undefined) c[k] = patch[k]; }); persist(['classes']); audit('class.update', id, JSON.stringify(patch)); return { ok: true }; },
     remove: function (id) {
       if (S.users.some(function (u) { return u.classId === id; })) return { ok: false, error: '班級內仍有使用者,請先移動或刪除' };
+      if (S.topics.some(function (t) { return topicClassOf(t) === id; })) return { ok: false, error: '班級內仍有討論區,請先刪除討論區(或改用「封存」),避免學生的發言不見' };
       S.classes = S.classes.filter(function (c) { return c.id !== id; }); S.groups = S.groups.filter(function (g) { return g.classId !== id; });
       persist(['classes', 'groups']); audit('class.delete', id, ''); return { ok: true };
     },

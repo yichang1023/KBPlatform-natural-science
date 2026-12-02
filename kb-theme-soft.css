@@ -298,7 +298,7 @@ html[data-theme="soft"] .kbui-input:focus { border-color: #405976; box-shadow: 0
 html[data-theme="soft"] .kbui-menu-h { background: linear-gradient(135deg, #f2f4f7, #eeeff0); }
 html[data-theme="soft"] .kbui-item i, html[data-theme="soft"] .kbth-h i { color: #334b66; }
 html[data-theme="soft"] .kbui-item:hover { background: #e2e4e6; }
-html[data-theme="soft"] .kbui-chipbtn, html[data-theme="soft"] .kbth-fab { background: rgba(43,45,49,.9); }
+html[data-theme="soft"] .kbui-chipbtn, html[data-theme="soft"] .kbui-themebtn, html[data-theme="soft"] .kbth-fab { background: rgba(43,45,49,.9); }
 html[data-theme="soft"] .kbth-btn:hover { border-color: #5e7794; }
 html[data-theme="soft"] .kbth-btn.on { border-color: #334b66; background: #f2f4f7; box-shadow: 0 0 0 2px rgba(51,75,102,.18); }
 html[data-theme="soft"] .kbth-btn:focus-visible { outline-color: #334b66; }
@@ -396,6 +396,7 @@ html[data-theme="soft"][data-page="home"] #btn-setup { background-image: linear-
 html[data-theme="soft"][data-page="asra"] .en { color: #6c737d !important; }
 html[data-theme="soft"][data-page="setup"] .bg-slate-900 .text-slate-500 { color: #a6abb1 !important; }
 
+/* 論壇第一頁「管理班級/新增班級」的紅色提醒與刪除鈕文字: 深色風格改用較亮的紅(對比 >= 4.5) */
 /* 純白的底換成柔和的灰白 */
 html[data-theme="soft"]:not([data-page="home"]) .bg-white{background-color:#f8f8f7!important}
 html[data-theme="soft"]:not([data-page="home"]) .from-white{--tw-gradient-from:#f8f8f7 var(--tw-gradient-from-position)!important}

@@ -533,6 +533,8 @@ html[data-theme="forest"]:not([data-page="home"]) .text-amber-900{color:#fcd34d!
 html[data-theme="forest"]:not([data-page="home"]) .text-teal-800\/80{color:#5eead4!important}
 html[data-theme="forest"]:not([data-page="home"]) .hover\:bg-slate-100:hover{background-color:#26342d!important}
 html[data-theme="forest"]:not([data-page="home"]) .hover\:bg-indigo-100:hover{background-color:rgba(110,230,146,0.18)!important}
+html[data-theme="forest"]:not([data-page="home"]) .border-red-300{border-color:rgba(239,68,68,0.4)!important}
+html[data-theme="forest"]:not([data-page="home"]) .hover\:bg-red-50:hover{background-color:rgba(239,68,68,0.12)!important}
 html[data-theme="forest"]:not([data-page="home"]) .hover\:text-red-600:hover{color:#fca5a5!important}
 html[data-theme="forest"]:not([data-page="home"]) .hover\:text-slate-900:hover{color:#e7edea!important}
 html[data-theme="forest"]:not([data-page="home"]) .hover\:bg-emerald-100:hover{background-color:rgba(16,185,129,0.18)!important}
@@ -541,7 +543,6 @@ html[data-theme="forest"]:not([data-page="home"]) .border-blue-100{border-color:
 html[data-theme="forest"]:not([data-page="home"]) .text-blue-800{color:#93c5fd!important}
 html[data-theme="forest"]:not([data-page="home"]) .bg-red-100{background-color:rgba(239,68,68,0.18)!important}
 html[data-theme="forest"]:not([data-page="home"]) .hover\:bg-red-100:hover{background-color:rgba(239,68,68,0.18)!important}
-html[data-theme="forest"]:not([data-page="home"]) .hover\:bg-red-50:hover{background-color:rgba(239,68,68,0.12)!important}
 html[data-theme="forest"]:not([data-page="home"]) .text-blue-700{color:#93c5fd!important}
 html[data-theme="forest"]:not([data-page="home"]) .hover\:bg-green-100:hover{background-color:rgba(34,197,94,0.18)!important}
 html[data-theme="forest"]:not([data-page="home"]) .border-amber-300{border-color:rgba(245,158,11,0.4)!important}
@@ -766,11 +767,13 @@ html[data-theme="forest"] .kbui-item:hover { background: #2f4038; }
 html[data-theme="forest"] .kbui-item i { color: #acf5c2; }
 html[data-theme="forest"] .kbui-item.danger { color: #fca5a5; }
 html[data-theme="forest"] .kbui-sep { background: #34453d; }
-html[data-theme="forest"] .kbui-chipbtn, html[data-theme="forest"] .kbth-fab { background: rgba(38,52,45,.92); border-color: #40544b; }
+html[data-theme="forest"] .kbui-chipbtn, html[data-theme="forest"] .kbui-themebtn, html[data-theme="forest"] .kbth-fab { background: rgba(38,52,45,.92); border-color: #40544b; }
 html[data-theme="forest"] .kbui-notice.info { background: #264730; color: #defce7; border-color: #3f7b51; }
 html[data-theme="forest"] .kbui-notice.warn { background: #3a2f17; color: #fde68a; border-color: #6b5420; }
 html[data-theme="forest"] .kbui-notice.danger { background: #3b1f22; color: #fecaca; border-color: #6b2a2f; }
 html[data-theme="forest"] .kbth-box { border-color: #34453d; }
+html[data-theme="forest"] button.kbth-nav.kbth-nav-plain { color: #a6b8b0; }
+html[data-theme="forest"] button.kbth-nav.kbth-nav-plain:hover { color: #cbfad9; background: #2e4c3e; }
 html[data-theme="forest"] .kbth-h { color: #a6b8b0; }
 html[data-theme="forest"] .kbth-sub { color: #a6b8b0; }
 html[data-theme="forest"] .kbth-h i { color: #acf5c2; }
@@ -870,3 +873,5 @@ html[data-theme="dawn"][data-page="home"] div.bg-gradient-to-br, html[data-theme
 
 /* ASRA 頁: 自己定義了深藍的文字變數(--ink, --sub), 夜色底下要換成亮色 */
 html[data-theme="forest"][data-page="asra"] { --ink: #e7edea; --sub: #a6b8b0; }
+html[data-theme="forest"] .text-red-600, html[data-theme="indus"] .text-red-600 { color: #f87171; }
+html[data-theme="forest"] .hover\:bg-red-50:hover, html[data-theme="indus"] .hover\:bg-red-50:hover { background-color: rgba(248,113,113,.14); }

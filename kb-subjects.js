@@ -20,7 +20,7 @@
   var CLS = { slate: 'bg-slate-100 text-slate-600', indigo: 'bg-indigo-100 text-indigo-700', emerald: 'bg-emerald-100 text-emerald-700', amber: 'bg-amber-100 text-amber-700', rose: 'bg-rose-100 text-rose-700', violet: 'bg-violet-100 text-violet-700' };
   var UNSORTED = '未分類';
 
-  var S = { cr: null, add: null, msg: '', focus: '', menu: false, q: '' };
+  var S = { cr: null, add: null, msg: '', focus: '', menu: false, q: '', manage: false, mgErr: '' };
   var CH_OFF = 'px-3 py-2 md:py-1.5 rounded-lg text-sm border bg-white text-slate-600 border-slate-300 hover:bg-slate-50 transition';
   var CH_ON = 'px-3 py-2 md:py-1.5 rounded-lg text-sm border bg-indigo-50 text-indigo-700 border-indigo-200 font-bold transition';
   var CH_DASH = 'px-3 py-2 md:py-1.5 rounded-lg text-sm border border-dashed border-slate-300 bg-white text-slate-500 hover:bg-slate-50 transition';
@@ -104,6 +104,7 @@
       if (t) h += '<button type="button" data-ks="cls" data-v="' + esc(id) + '" title="' + esc(t) + '" class="' + CH_OFF + ' max-w-[9.5rem] truncate">' + esc(t) + '</button>';
     });
     if (staff && canClass()) h += '<button type="button" data-ks="newcls" aria-label="新增班級" title="新增班級" class="' + CH_DASH + '"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>';
+    if (staff && canClass() && cur !== 'all' && curC) h += '<button type="button" data-ks="manage" aria-label="管理這個班級" aria-expanded="' + !!S.manage + '" title="管理這個班級(封存、刪除)" class="' + CH_DASH + '"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>';
     h += '</div>';
     if (S.menu) {
       h += '<div id="kbs-menu" class="absolute left-0 right-0 md:right-auto md:w-80 top-full mt-1 z-30 bg-white border rounded-xl shadow-lg overflow-hidden">';
@@ -178,11 +179,34 @@
     return h;
   }
 
+  // 這個班有多少資料(決定能不能刪除):學生、討論區、想法
+  function classCounts(id) {
+    var tops = topicsOf(id), ids = {}; tops.forEach(function (t) { ids[t.id] = 1; });
+    return { users: K().users.list().filter(function (u) { return u.classId === id; }).length, topics: tops.length, nodes: g.state.nodes.filter(function (n) { return ids[n.topicId]; }).length };
+  }
+  function managePanel(c) {
+    if (!S.manage || !c) return '';
+    var n = classCounts(c.id), empty = !n.users && !n.topics, B = 'px-4 py-2 rounded-lg text-sm border transition ';
+    var h = '<div class="bg-white rounded-xl border p-4 mt-3" role="group" aria-label="管理班級"><div class="font-bold text-slate-800">管理「' + esc(c.name) + '」</div>';
+    h += '<p class="text-sm text-slate-600 mt-1">學生 ' + n.users + ' 人・討論區 ' + n.topics + ' 個・想法 ' + n.nodes + ' 則</p>';
+    h += '<div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" data-ks="archive" class="' + B + 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> ' + (c.archived ? '取消封存' : '封存這個班') + '</button><span class="text-sm text-slate-500">' + (c.archived ? '目前已封存:學生看不到這個班。' : '封存後學生看不到這個班,資料全部保留,隨時可以取消。') + '</span></div>';
+    if (S.manage === 'confirm' && empty) {
+      h += '<div class="mt-3 rounded-lg border border-red-300 bg-red-50 p-3" role="alert"><p class="text-sm text-red-700 font-bold">確定要刪除「' + esc(c.name) + '」嗎?刪除之後無法復原。</p><div class="flex gap-2 mt-2"><button type="button" data-ks="delok" class="' + B + 'border-red-600 bg-red-600 text-white hover:bg-red-700">確定刪除</button><button type="button" data-ks="delno" class="' + B + 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50">先不要</button></div></div>';
+    } else if (empty) {
+      h += '<div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" data-ks="delask" class="' + B + 'border-red-300 bg-white text-red-600 hover:bg-red-50"><i class="fa-solid fa-trash" aria-hidden="true"></i> 刪除這個班</button><span class="text-sm text-slate-500">這個班沒有學生也沒有討論區,可以刪除(例如建錯的班)。</span></div>';
+    } else {
+      h += '<p class="mt-3 text-sm text-slate-500"><i class="fa-solid fa-lock" aria-hidden="true"></i> 這個班還有' + (n.users ? ' ' + n.users + ' 位學生' : '') + (n.users && n.topics ? '和' : '') + (n.topics ? ' ' + n.topics + ' 個討論區' : '') + ',不能刪除,避免學生的資料不見。想讓它從清單消失,請用「封存」。</p>';
+    }
+    if (S.mgErr) h += '<p class="text-sm text-red-600 mt-2" role="alert">' + esc(S.mgErr) + '</p>';
+    h += '<div class="flex justify-end mt-3"><button type="button" data-ks="manage" class="' + BTN_S + '">關閉</button></div></div>';
+    return h;
+  }
+
   function inner() {
     var cur = g.app.currentClass(), staff = g.app.isStaffView();
     var h = classBar();
     if (S.msg) h += '<p class="text-sm text-emerald-700 mt-2" role="status">' + esc(S.msg) + '</p>';
-    if (staff) h += creator();
+    if (staff) { h += creator(); h += managePanel(classById(cur)); }
     if (cur === 'all') {
       return h + (staff ? '<p class="text-xs text-slate-500 mt-2">目前看的是全部班級。選一個班級,就可以依科目整理討論區。</p>' : '');
     }
@@ -212,7 +236,25 @@
     var c0 = S.cr, cur = g.app.currentClass(), cls = classById(cur), full = false; S.msg = '';
     if (a === 'menu') { S.menu = !S.menu; S.q = ''; S.focus = S.menu ? (g.app.classOptions().length > 8 ? 'kbs-q' : '') : 'kbs-trig'; refresh(false); return; }
     S.menu = false;
-    if (a === 'cls') { g.app.setClass(v); return; }
+    if (a === 'manage') { if (!canClass()) return; S.manage = S.manage ? false : true; S.mgErr = ''; S.cr = null; S.add = null; refresh(false); return; }
+    if (a === 'archive' || a === 'delask' || a === 'delno' || a === 'delok') {
+      if (!canClass() || !cls) return;
+      S.mgErr = '';
+      if (a === 'archive') { var r0 = K().classes.update(cls.id, { archived: !cls.archived }); if (r0.ok) S.msg = cls.archived ? '已取消封存「' + cls.name + '」。' : '已封存「' + cls.name + '」(資料都還在)。'; }
+      else if (a === 'delask') S.manage = 'confirm';
+      else if (a === 'delno') S.manage = true;
+      else {
+        var cn = classCounts(cls.id);
+        if (cn.users || cn.topics) { S.mgErr = '這個班現在有學生或討論區,不能刪除。'; S.manage = true; }
+        else {
+          var r1 = K().classes.remove(cls.id);
+          if (!r1.ok) { S.mgErr = r1.error || '刪除失敗'; S.manage = true; }
+          else { S.manage = false; S.msg = '已刪除「' + cls.name + '」。'; g.state.activeSubject = null; g.app.setClass('all'); return; }
+        }
+      }
+      refresh(true); return;
+    }
+    if (a === 'cls') { S.manage = false; g.app.setClass(v); return; }
     if (a === 'newcls') { if (!canClass()) return; S.cr = newCr(); S.add = null; }
     else if (a === 'cancel') S.cr = null;
     else if (a === 'lvl') { S.cr = newCr(); S.cr.level = v; S.cr.style = lastStyle(v); S.cr.dept = DEPT0[v] ? null : ''; }
@@ -302,6 +344,7 @@
     if (e.target.id === 'kbs-q') { S.q = e.target.value; var l = document.getElementById('kbs-list'); if (l) l.innerHTML = menuList(g.app.classOptions(), g.app.currentClass(), g.app.isStaffView(), S.q); }
   });
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && S.manage && !S.menu) { S.manage = false; refresh(false); return; }
     if (e.key === 'Escape' && S.menu) { S.menu = false; S.focus = 'kbs-trig'; refresh(false); return; }
     if (e.key !== 'Enter' || !e.target) return;
     var id = e.target.id; if (id === 'kbs-deptin') act('deptadd'); else if (id === 'kbs-cusin') act('cusadd'); else if (id === 'kbs-subin') act('addcus');

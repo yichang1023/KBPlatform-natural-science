@@ -74,7 +74,7 @@
     return c;
   }
   var pref = read(), cur = resolve(pref), comfort = readC();
-  var VER = 'p4-2';   // 樣式表改版時改這個字, 避免瀏覽器用到舊的快取
+  var VER = 'p5-1';   // 樣式表改版時改這個字, 避免瀏覽器用到舊的快取
   function reduced() { return comfort.motion === 1 ? true : comfort.motion === 0 ? false : !!(mqMotion && mqMotion.matches); }
   function comfortOn() { return comfort.size !== 'std' || comfort.bold || comfort.line !== 'std' || comfort.warm || comfort.cue || reduced(); }
 
@@ -205,6 +205,40 @@
     d.addEventListener('click', function (e) { if (!w.contains(e.target)) { pop.hidden = true; fab.setAttribute('aria-expanded', 'false'); } });
     wire(w);
   }
+  /* 放在頁面頂端(使用者頭像旁)的「風格」圖示鈕: 每個頁面、登入前後位置都一樣, 點一下展開同一份設定面板。
+     面板掛在 body、用固定位置, 不會被導覽列的裁切或捲動吃掉。 */
+  function mountButton(host, opts) {
+    if (!host || !d.createElement) return null;
+    opts = opts || {};
+    var old = host.querySelector('.kbth-nav'); if (old) return old;
+    var b = d.createElement('button'); b.type = 'button';
+    b.className = 'kbth-nav' + (opts.cls ? ' ' + opts.cls : '');
+    b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-label', '介面風格與閱讀舒適'); b.title = '介面風格與閱讀舒適';
+    b.innerHTML = '<i class="fa-solid fa-palette" aria-hidden="true"></i>';
+    if (opts.before && opts.before.parentNode === host) host.insertBefore(b, opts.before); else host.appendChild(b);
+    var pop = null;
+    function place() {
+      if (!pop) return;
+      var r = b.getBoundingClientRect(), vw = g.innerWidth || 360, vh = g.innerHeight || 640;
+      pop.style.top = Math.round(r.bottom + 8) + 'px';
+      pop.style.right = Math.max(8, Math.round(vw - r.right)) + 'px';
+      pop.style.maxHeight = Math.max(200, vh - r.bottom - 20) + 'px';
+    }
+    function close() { if (!pop) return; if (pop.parentNode) pop.parentNode.removeChild(pop); pop = null; b.setAttribute('aria-expanded', 'false'); }
+    b.onclick = function (e) {
+      e.stopPropagation();
+      if (pop) { close(); return; }
+      pop = d.createElement('div'); pop.className = 'kbth-pop kbth-fx'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', '介面風格與閱讀舒適');
+      pop.innerHTML = menuHTML(); d.body.appendChild(pop); wire(pop); place();
+      b.setAttribute('aria-expanded', 'true');
+    };
+    d.addEventListener('click', function (e) { if (pop && !pop.contains(e.target) && !b.contains(e.target)) close(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop) { close(); b.focus(); } });
+    g.addEventListener('resize', place);
+    var fl = d.getElementById('kbth-float'); if (fl && fl.parentNode) fl.parentNode.removeChild(fl);   // 有了頂端按鈕就不需要右下角的備用鈕
+    return b;
+  }
   apply();
   g.addEventListener('storage', function (e) { if (e.key === KEY) { var prev = cur; pref = read(); apply(); afterChange(prev); } else if (e.key === CKEY) { comfort = readC(); applyComfort(); markButtons(); } });
   function onDevice() { var prev = cur; if (pref === 'auto') { apply(); afterChange(prev); } if (comfort.motion == null) { applyComfort(); markButtons(); } }
@@ -212,11 +246,11 @@
   d.addEventListener('DOMContentLoaded', function () { syncChartDefaults(); markButtons(); });
   g.addEventListener('load', syncChartDefaults);
   /* 保險: 任何頁面只要沒有使用者選單(例如還沒登入)又沒有浮動小按鈕, 就補上浮動小按鈕, 讓每一頁都能隨時換風格 */
-  g.addEventListener('load', function () { setTimeout(function () { try { if (!d.querySelector('.kbui-chip,.kbui-menu-h,#kbth-float') && d.body) mountFloating(); } catch (e) {} }, 1800); });
+  g.addEventListener('load', function () { setTimeout(function () { try { if (!d.querySelector('.kbth-nav,#kbth-float') && d.body) mountFloating(); } catch (e) {} }, 900); });
   g.KBTheme = {
     ink: function (light, night) { return isDark() ? night : light; }, isDark: isDark, list: LIST,
     get: function () { return cur; }, getPref: function () { return pref; }, set: set, palette: function () { return PAL[cur]; },
     comfort: function () { var c = {}, k; for (k in comfort) c[k] = comfort[k]; return c; }, setComfort: setComfort, reduceMotion: reduced,
-    menuHTML: menuHTML, wire: wire, mountFloating: mountFloating, page: pageName
+    menuHTML: menuHTML, wire: wire, mountFloating: mountFloating, mountButton: mountButton, page: pageName
   };
 })(typeof window !== 'undefined' ? window : globalThis);

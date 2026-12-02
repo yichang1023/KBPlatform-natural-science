@@ -17,6 +17,13 @@
 .kbth-fab:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
 .kbth-pop { position: absolute; right: 0; bottom: calc(100% + 8px); width: 270px; max-height: 80vh; overflow-y: auto; background: #fff; color: #0f172a; border-radius: 14px; box-shadow: 0 20px 50px -10px rgba(15,23,42,.5); }
 .kbth-pop[hidden] { display: none; }
+/* 頂端「風格」圖示鈕(每頁頭像旁)與它展開的面板 */
+.kbth-pop.kbth-fx { position: fixed; bottom: auto; left: auto; z-index: 10000; overscroll-behavior: contain; font-family: "Noto Sans TC", system-ui, sans-serif; }
+.kbth-nav { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+.kbth-nav:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.kbui-chip { display: flex; align-items: center; gap: 6px; }
+button.kbth-nav.kbth-nav-plain { width: 36px; height: 36px; border-radius: 999px; color: #64748b; background: transparent; border: 1px solid transparent; font-size: 1rem; }
+button.kbth-nav.kbth-nav-plain:hover { color: #4f46e5; background: #eef2ff; }
 .kbth-pop .kbth-box { border: 0; margin: 0; }
 @media (max-width: 640px) { .kbth-fab span { display: none; } .kbth-fab { padding: 10px 12px; } }
 .kbth-btn[data-kbtheme="auto"] { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 8px; padding: 8px 6px; }

@@ -299,7 +299,7 @@ html[data-theme="lab"] .kbui-input:focus { border-color: #237593; box-shadow: 0 
 html[data-theme="lab"] .kbui-menu-h { background: linear-gradient(135deg, #eef8fb, #f8f9fa); }
 html[data-theme="lab"] .kbui-item i, html[data-theme="lab"] .kbth-h i { color: #186581; }
 html[data-theme="lab"] .kbui-item:hover { background: #ebf0f2; }
-html[data-theme="lab"] .kbui-chipbtn, html[data-theme="lab"] .kbth-fab { background: rgba(38,49,54,.9); }
+html[data-theme="lab"] .kbui-chipbtn, html[data-theme="lab"] .kbui-themebtn, html[data-theme="lab"] .kbth-fab { background: rgba(38,49,54,.9); }
 html[data-theme="lab"] .kbth-btn:hover { border-color: #2e9cc4; }
 html[data-theme="lab"] .kbth-btn.on { border-color: #186581; background: #eef8fb; box-shadow: 0 0 0 2px rgba(24,101,129,.18); }
 html[data-theme="lab"] .kbth-btn:focus-visible { outline-color: #186581; }
@@ -397,6 +397,7 @@ html[data-theme="lab"][data-page="home"] #btn-setup { background-image: linear-g
 html[data-theme="lab"][data-page="asra"] .en { color: #647a85 !important; }
 html[data-theme="lab"][data-page="setup"] .bg-slate-900 .text-slate-500 { color: #a3aeb4 !important; }
 
+/* 論壇第一頁「管理班級/新增班級」的紅色提醒與刪除鈕文字: 深色風格改用較亮的紅(對比 >= 4.5) */
 /* ===== 呈現風格(版型): 科學 — 見 theme_styles.js ===== */
 html[data-theme="lab"][data-page="home"] .from-violet-700\/80{--tw-gradient-from:#0b5c7a var(--tw-gradient-from-position)!important}html[data-theme="lab"][data-page="home"] .to-indigo-700\/80{--tw-gradient-to:#0e7aa0 var(--tw-gradient-to-position)!important}
 html[data-theme="lab"] :is(body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,span,div,a,li,td,th,label,small,strong,b,em,summary,option,legend,caption):where(:not([class*="fa-"]):not(.fa):not(.font-mono)){font-family:'Noto Sans TC',system-ui,-apple-system,'Microsoft JhengHei',sans-serif!important}
